@@ -8,7 +8,7 @@ function parseCode(code) {
   if (!m) return null;
   const levels = {};
   FIELD_ORDER.forEach((f, i) => (levels[f] = m[4] === "00000" ? 1 : Number(m[4][i])));
-  return { year: Number(m[1]), team: TEAM[m[2]], offline: m[3] === "Y", levels };
+  return { code: m[0], year: Number(m[1]), team: TEAM[m[2]], offline: m[3] === "Y", levels };
 }
 
 //보내는 날 기준으로 마감·새 공고 다시 계산. school 이 적힌 공고는 그 학교 학생에게만
@@ -79,6 +79,7 @@ function weeklyTask(student, school, boards, contests, mail) {
 
 나: ${school ? school + " " : ""}${student.year}학년, ${student.team}, 현장 참석 ${student.offline ? "가능" : "불가"}
 내 수준(1~4): ${mine.map((f) => `${f} ${student.levels[f]}`).join(", ")}. 여기 없는 분야는 빼 줘.
+내 코드: ${student.code}
 
 1. ${SITE}list.txt 를 열어. 공고를 확인하고 난이도를 매긴 최신 목록이야. 안 열리면 맨 아래 목록을 써.
 2. 마감이 3일 이상 남았고 내 학년과 현장 참석 조건에 맞는 것만 남겨. 내 수준보다 난이도가 한 단계 높으면 상향, 같으면 적정, 한 단계 낮으면 안정이야. 칸마다 하나씩, 최근에 추가된 것, 국내 공모전, 분야가 겹치지 않는 것을 먼저 골라. 맞는 게 없는 칸은 없다고 써.
