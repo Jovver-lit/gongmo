@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 const { spawn, spawnSync } = require("node:child_process");
-const { parseCode, refresh, pick, why, basisText, LEVEL, rated, weeklyTask, cloudTask, money, goLink, whenText, SITE, FIELD_ORDER } = require("./mail/pick.js");
+const { parseCode, refresh, pick, why, basisText, LEVEL, stage, rated, weeklyTask, cloudTask, money, goLink, whenText, SITE, FIELD_ORDER } = require("./mail/pick.js");
 const { mailShape } = require("./mail/card.js");
 
 const PORT = 8791, HOME = `http://localhost:${PORT}/`;
@@ -155,7 +155,7 @@ function show() {
   //처음 답한 날은 화면과 같게, 그 뒤로는 새 공고 먼저
   const cards = pick(now, student, p.saved !== today());
   console.log(`${p.school} ${p.dept} ${student.grade}, ${student.team}, 현장 참석 ${p.offline ? "가능" : "불가"} (${p.saved} 저장)`);
-  console.log("분야별 수준" + FIELD_ORDER.map((f, i) => { const n = +p.code.slice(-5)[i], b = student.basis?.[f]; return `\n- ${f}: ${n ? n + " " : ""}${LEVEL[n]}${b ? ` (${basisText(b)})` : ""}`; }).join(""));
+  console.log("분야별 수준" + FIELD_ORDER.map((f, i) => { const n = +p.code.slice(-5)[i], b = student.basis?.[f]; return `\n- ${f}: ${n ? stage(n) : LEVEL[0]}${b ? ` (${basisText(b)})` : ""}`; }).join(""));
   console.log(`공고 목록 ${c.updated} 기준, 모집 중 ${now.length}개에서 고름`);
   for (const k of cards) {
     const x = k.contest, left = Math.round((Date.parse(x.deadline) - Date.parse(today())) / 86400000);

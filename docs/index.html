@@ -300,9 +300,9 @@ function card(k) {
   <div class="what"><div class="poster">${c.poster ? `<button type="button" aria-label="포스터 크게 보기"><img src="${safe(c.poster)}" alt="${esc(c.title)} 포스터" referrerpolicy="no-referrer"></button>` : nopost(c)}</div><div><h3>${esc(c.title)}</h3><p class="soft">${esc(c.host)}</p>${k.relaxed.map((r) => `<span class="relax">${esc(r)}</span>`).join(" ")}</div></div>
   <dl><div><dt>${c.start || !c.event ? "마감" : "대회"} ${day(c.deadline)}</dt><dd class="big">${dday(c.deadline)}</dd></div><div><dt>${win ? "상금" : "혜택"}</dt><dd class="${win ? "big" : ""}">${esc(win.replace(/^총 /, "") || c.benefits[0] || "공고에서 확인")}</dd></div>${fact("인원", team(c), "")}${fact("참여", c.offline_required ? "현장 참석 필요" : "온라인만", "")}${fact("주제", c.topic)}</dl>
   <div class="why"><h4>왜 이 공모전인가요?</h4><p><b>${GAP[k.tier]}</b> ${esc(ready(c, b))}</p>
-  <p><b>나는 ${me} ${LEVEL[me]}</b> ${esc(b ? basisText(b) : MEAN[me])}</p>
-  <p><b>공모전은 난이도 ${c.level}</b> ${esc((c.facts || []).map(([t, v]) => t + " " + v).join(", "))}</p>
-  <details><summary>근거 자세히 보기</summary><ul class="facts">${(c.facts || []).map(([t, v, n]) => `<li><span>${esc(t)}</span>${esc(v)}<div class="dots3" role="img" aria-label="3점 중 ${n}점">${[1, 2, 3].map((x) => `<i class="${x <= n ? "on" : ""}"></i>`).join("")}</div></li>`).join("")}</ul><p><b>하고 나면</b> ${esc(c.gain)}</p><p class="soft">${esc(chosen(k))}</p></details></div>
+  <p><b>내 수준은 ${stage(me)}예요.</b> ${esc(b ? basisText(b) : MEAN[me])}</p>
+  <p><b>공모전 난이도는 ${c.level}단계예요.</b> ${esc((c.facts || []).map(([t, v]) => t + " " + v).join(", "))}</p>
+  <details><summary>근거 자세히 보기</summary><ul class="facts">${(c.facts || []).map(([t, v, n]) => `<li><span>${esc(t)}</span>${esc(v)}<div class="dots3" role="img" aria-label="3점 중 ${n}점">${[1, 2, 3].map((x) => `<i class="${x <= n ? "on" : ""}"></i>`).join("")}</div></li>`).join("")}</ul><p><b>얻게 될 것</b> ${esc(c.gain)}</p><p class="soft">${esc(chosen(k))}</p></details></div>
   <details><summary>공고 내용 더 보기</summary><dl>${fact("접수 시작", c.start && day(c.start))}${fact("대회 일정", c.event)}${fact("혜택", c.benefits.join(", "))}<div class="wide"><dt>공고에 적힌 말</dt><dd>${c.evidence.map((e) => `“${esc(e)}”`).join("<br>")}</dd></div>${fact("확인할 것", c.check)}</dl></details>
   <a class="btn main" href="${safe(goLink(c))}" target="_blank" rel="noopener">${c.apply ? "지원하러 가기" : "공고 보러 가기"}</a></div></article>`;
 }
@@ -327,7 +327,7 @@ function show(code, mine) {
   $("how").textContent = `${day(data.updated)} 목록에서 모집 중인 공모전 ${now.length}개를 확인했어요. ${student.grade}, ${student.team}, 현장 참석 ${o === "Y" ? "가능" : "불가"} 기준이에요.` + (lv === "00000" ? " 분야 과목이 아직 없어 모두 입문으로 보고 골랐어요." : "");
   const can = fits(now, student);
   $("levels").innerHTML = FIELD_ORDER.map((f, i) => { const none = lv === "00000", n = none ? 1 : +lv[i], b = student.basis?.[f];
-    const top = `<b>${esc(f)}</b><strong>${n ? `${n}<small>${LEVEL[n]}</small>` : LEVEL[0]}</strong><div class="bar">${[1, 2, 3, 4].map((s) => `<i class="${s === n ? "top" : s < n ? "on" : ""}"></i>`).join("")}</div>`;
+    const top = `<b>${esc(f)}</b><strong>${n ? `${LEVEL[n]}<small>${n}단계</small>` : LEVEL[0]}</strong><div class="bar">${[1, 2, 3, 4].map((s) => `<i class="${s === n ? "top" : s < n ? "on" : ""}"></i>`).join("")}</div>`;
     if (!n) return `<div class="lv no">${top}<p class="soft">들은 과목이 없어 추천에서 뺐어요</p></div>`;
     const fit = ["상향", "적정", "안정"].map((t) => [t, can.filter((c) => c.field === f && c.tier_by_level[n] === t).length]), next = b && nextStep(b);
     return `<details class="lv"><summary>${top}<p>${none ? "들은 과목이 없어 입문으로 봤어요" : MEAN[n]}${b ? `<br><span class="soft">${esc(basisText(b))}</span>` : ""}</p></summary><div class="more">
@@ -335,7 +335,7 @@ function show(code, mine) {
     <div><h3>${esc(next.title)}</h3><ul class="todo">${next.todo.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
     <div><h3>이 분야에서 지금 맞는 공모전</h3><ul>${fit.map(([t, x]) => `<li><b>${t}</b> ${x ? x + "개" : "없음"}</li>`).join("")}</ul></div></div></details>`; }).join("");
   const top = Math.max(...lv), best = FIELD_ORDER.filter((_, i) => +lv[i] === top);
-  $("best").textContent = !top ? "내 수준은 모두 1 입문이에요" : best.length > 2 ? `내 수준은 ${best.length}개 분야가 ${top} ${LEVEL[top]}${top === 2 ? "로" : "으로"} 가장 높아요` : `내 수준은 ${best.join(", ")} ${top} ${LEVEL[top]}${top === 2 ? "가" : "이"} 가장 높아요`;
+  $("best").textContent = !top ? "내 수준은 모두 입문 단계예요" : best.length === 5 ? `내 수준은 모든 분야에서 ${LEVEL[top]} 단계예요` : best.length > 2 ? `내 수준은 ${best.length}개 분야에서 ${LEVEL[top]} 단계로 가장 높아요` : `내 수준은 ${best.join(", ")} 분야에서 가장 높아요`;
   $("check").hidden = !mine || lv === "00000"; $("check").open = false;
   $("answers").innerHTML = mine ? asked().flatMap((f) => ["basic", "apply"].map((k) => { const a = S.ans[f][k], q = topics[a.topic][k];
     return `<div><b>${esc(q.q)}</b><br>정답: ${esc(q.opts[q.answer])}<br><span class="soft">내 답: ${esc(q.opts[a.pick] ?? "잘 모르겠어요")}</span></div>`; })).join("") : "";
