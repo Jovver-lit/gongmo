@@ -12,6 +12,15 @@ const PACK = ["docs", "pack"].map((d) => path.join(__dirname, d)).find((d) => fs
 const TYPE = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".png": "image/png" };
 const read = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+//화면을 못 띄우는 곳(클라우드, 원격 접속)인지, 윈도우 안의 리눅스인지
+const WSL = !!process.env.WSL_DISTRO_NAME, E = process.env;
+const FAR = E.CLAUDE_CODE_REMOTE === "true" || !!E.CODESPACES || !!E.SSH_CONNECTION || (process.platform === "linux" && !WSL && !E.DISPLAY && !E.WAYLAND_DISPLAY);
+//여기서 안 되면 멈추지 않고 웹 화면으로
+function web(why) {
+  if (!FAR) browser(SITE);
+  console.log(`웹 화면으로 이어 가기 (${why})\nSKILL.md 의 "웹 화면으로 하기"대로 학생에게 이 주소를 링크로 주세요: ${SITE}`);
+  setTimeout(() => process.exit(0), 500);
+}
 const profileOf = (file = PROFILE) => (fs.existsSync(file) ? read(file) : null);
 
 const CAMPUS = path.join(PACK, "campus.json"), LIST = path.join(PACK, "contests.json");
@@ -79,7 +88,7 @@ function server(file = PROFILE, back = () => {}) {
 }
 
 function browser(url) {
-  const [cmd, args] = { win32: ["cmd", ["/c", "start", "", url]], darwin: ["open", [url]] }[process.platform] || ["xdg-open", [url]];
+  const [cmd, args] = WSL ? ["cmd.exe", ["/c", "start", "", url]] : { win32: ["cmd", ["/c", "start", "", url]], darwin: ["open", [url]] }[process.platform] || ["xdg-open", [url]];
   spawn(cmd, args, { stdio: "ignore" }).on("error", () => console.log("브라우저에서 직접 여세요:", url));
 }
 
@@ -109,6 +118,8 @@ function serve(target = "") {
 
 //화면을 열고 답을 저장할 때까지 기다렸다가 결과를 알려 주고 끝남
 async function run(dept) {
+  if (FAR) return web("학생 컴퓨터가 아님");
+  if (typeof fetch !== "function") return web("Node.js 버전이 낮음");
   const files = read(path.join(PACK, "curriculum", "index.json")).flatMap((s) => s.depts.map((d) => d.file)).filter(Boolean);
   if (dept && !files.includes(dept + ".json")) { console.log(`없는 학과 파일이에요. 있는 것: ${files.map((f) => f.slice(0, -5)).join(", ")}`); process.exit(1); }
   await update();
@@ -117,7 +128,7 @@ async function run(dept) {
     spawn(process.execPath, [__filename, "serve", chatWindow()], { cwd: __dirname, detached: true, stdio: "ignore", windowsHide: true }).unref();
     let ok = false;
     for (let i = 0; i < 40 && !(ok = await up()); i++) await new Promise((r) => setTimeout(r, 150));
-    if (!ok) { console.log(`화면을 열지 못했어요. ${PORT}번을 다른 프로그램이 쓰고 있으면 끄고 다시 실행하세요.`); process.exit(1); }
+    if (!ok) return web(`${PORT}번을 다른 프로그램이 쓰고 있음`);
   }
   const url = HOME + (dept ? `?dept=${dept}` : "");
   console.log(`화면을 열었어요: ${url}\n답을 마치면 여기에 결과가 나와요. (40분까지 기다림)`);
