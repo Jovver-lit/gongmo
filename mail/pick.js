@@ -71,6 +71,10 @@ function rated(p, student) {
 const REPO = "https://github.com/Jovver-lit/gongmo", SITE = "https://jovver-lit.github.io/gongmo/";
 const money = (c) => c.prize_text || (c.prize ? `총 ${c.prize.toLocaleString("ko-KR")}만 원` : "");
 const goLink = (c) => c.apply || c.link;
+//알림 요일(0=일)과 시각. 고르지 않았으면 월요일 오전 9시
+const HOURS = [7, 8, 9, 12, 15, 18, 20, 22];
+const hourText = (h) => (h < 12 ? `오전 ${h}시` : h > 12 ? `오후 ${h - 12}시` : "낮 12시");
+const whenText = (day = 1, hour = 9) => `매주 ${"일월화수목금토"[day]}요일 ${hourText(+hour)}`;
 
 //매주 예약할 일. mail: 메일 모양(HTML)을 직접 넣을 때, 없으면 주소로 알려 줌
 function weeklyTask(student, school, boards, contests, mail) {
@@ -96,4 +100,4 @@ ${mail ? "\n" + mail + "\n" : ""}
 ${mineOnly.map((c) => `- ${c.title}: ${c.field}, 난이도 ${c.level}, 마감 ${c.deadline}, 주제 ${c.topic}, 혜택 ${c.benefits.join(", ") || "공고에서 확인"}, ${goLink(c)}`).join("\n") || "- 없음"}`;
 }
 
-if (typeof module !== "undefined") module.exports = { parseCode, refresh, pick, reason, rated, weeklyTask, money, goLink, REPO, SITE, FIELD_ORDER };
+if (typeof module !== "undefined") module.exports = { parseCode, refresh, pick, reason, rated, weeklyTask, money, goLink, HOURS, hourText, whenText, REPO, SITE, FIELD_ORDER };

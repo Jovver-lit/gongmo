@@ -1,10 +1,10 @@
 // 공모비서 실행:  node gongmo.js run      화면을 열고, 답을 마치면 결과를 알려 준다
-//   status 저장된 수준   pick 이번 주 공모전   weekly 매주 예약할 글   booked <예약 주소> 예약한 것 적어 두기
+//   status 저장된 수준   pick 이번 주 공모전   weekly 매주 예약할 글   when <요일 0~6> <시> 알림 때 바꾸기   booked <예약 주소> 예약한 것 적어 두기
 const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 const { spawn, spawnSync } = require("node:child_process");
-const { parseCode, refresh, pick, reason, rated, weeklyTask, money, goLink, SITE, FIELD_ORDER } = require("./mail/pick.js");
+const { parseCode, refresh, pick, reason, rated, weeklyTask, money, goLink, whenText, SITE, FIELD_ORDER } = require("./mail/pick.js");
 const { mailShape } = require("./mail/card.js");
 
 const PORT = 8791, HOME = `http://localhost:${PORT}/`;
@@ -32,6 +32,11 @@ function toProfile({ code, state }) {
   if (!student || typeof state?.school !== "string" || typeof state.dept !== "string" || !Array.isArray(state.taken)) return null;
   return { saved: today(), school: state.school, dept: state.dept, code, year: student.year, team: student.team, offline: student.offline, levels: student.levels, weekly: state.weekly === "Y", taken: state.taken, state };
 }
+
+//고른 요일과 시각 (0=일요일)
+const pickNum = (v, max, none) => (/^\d{1,2}$/.test(v) && +v <= max ? +v : none);
+const timeOf = (p) => { const d = pickNum(p.state?.day, 6, 1), h = pickNum(p.state?.hour, 23, 9); return { text: whenText(d, h), cron: `0 ${h} * * ${d}` }; };
+const same = (b, p) => b?.code === p.code && (b.cron || "0 9 * * 1") === timeOf(p).cron;
 
 //매주 예약할 글. chat: 메일 모양을 주소로만 넣어 짧게
 function weekly(p, chat) {
@@ -125,7 +130,7 @@ async function run(dept) {
 function status() {
   const p = profileOf(), c = read(LIST), b = profileOf(BOOKED);
   console.log(p ? `저장된 수준: 있음 (${p.saved}, ${p.school} ${p.dept}, ${parseCode(p.code).grade}, ${p.code})` : "저장된 수준: 없음");
-  console.log(b ? `매주 예약: 있음 (${b.at}, ${b.where || b.url})${p && b.code !== p.code ? " / 그 뒤로 수준이 바뀜, 예약을 고쳐야 함" : ""}` : "매주 예약: 없음");
+  console.log(b ? `매주 예약: 있음 (${b.at}, ${b.where || b.url})${p && !same(b, p) ? " / 그 뒤로 수준이나 알림 때가 바뀜, 예약을 고쳐야 함" : ""}` : "매주 예약: 없음");
   console.log(`공고 목록: ${c.updated} 기준, 지금 모집 중 ${refresh(c.contests, today()).length}개`);
   console.log("학과 (파일 이름이 있는 곳만 지금 쓸 수 있음):");
   for (const s of read(path.join(PACK, "curriculum", "index.json"))) for (const d of s.depts) console.log(`- ${s.name} ${d.name}: ${d.file ? d.file.slice(0, -5) : "준비 중"}`);
@@ -153,8 +158,8 @@ function show() {
     for (const x of s.posts) console.log(`- ${x.title} / 마감 ${x.deadline}${x.campus ? " / " + x.campus : ""} / ${rated(x, student)} / ${x.link}`);
     for (const x of s.failed) console.log(`- ${x.board} 게시판은 못 읽었어요. 직접 확인: ${x.link}`);
   }
-  const b = profileOf(BOOKED);
-  console.log("\n매주 알림: " + (!p.weekly ? "안 받겠다고 함" : b?.code === p.code ? "이미 예약돼 있음 " + b.where : `받겠다고 함. 지금 이 대화에서 ${b ? "예전 예약을 고치세요" : "예약하세요"} (SKILL.md 의 '매주 예약')`));
+  const b = profileOf(BOOKED), t = timeOf(p);
+  console.log("\n매주 알림: " + (!p.weekly ? "안 받겠다고 함" : same(b, p) ? `이미 예약돼 있음 (${t.text}) ${b.where || b.url}` : `받겠다고 함. 때는 ${t.text} 한국 시각 (cron: CRON_TZ=Asia/Seoul ${t.cron}). 지금 이 대화에서 ${b ? "예전 예약을 고치세요" : "예약하세요"} (SKILL.md 의 '매주 예약')`));
 }
 
 const need = () => profileOf() || (console.log("저장된 수준이 없어요. 먼저 run 으로 화면을 여세요."), process.exit(1));
@@ -163,9 +168,15 @@ if (require.main === module) {
   const go = {
     run: () => run(arg), serve: () => serve(arg), status: () => update().then(status), pick: () => update().then(show),
     weekly: () => console.log(weekly(need(), arg === "--chat")),
-    booked: () => { if (!arg) return console.log("예약 주소나 이름을 함께 적으세요."); fs.writeFileSync(BOOKED, JSON.stringify({ where: arg, code: need().code, at: today() }, null, 1)); console.log("적어 뒀어요."); },
+    when: () => {
+      const p = need(), day = pickNum(arg, 6), hour = pickNum(process.argv[4], 23);
+      if (day === undefined || hour === undefined) return console.log("요일(0 일, 1 월, ... 6 토)과 시(0~23)를 적으세요. 예: when 3 18");
+      Object.assign(p, { weekly: true, state: { ...p.state, weekly: "Y", day: String(day), hour: String(hour) } });
+      fs.writeFileSync(PROFILE, JSON.stringify(p, null, 1)); console.log(`${timeOf(p).text} 로 바꿨어요. 예약도 이 때로 고치세요 (cron: CRON_TZ=Asia/Seoul ${timeOf(p).cron}).`);
+    },
+    booked: () => { if (!arg) return console.log("예약 주소나 이름을 함께 적으세요."); fs.writeFileSync(BOOKED, JSON.stringify({ where: arg, code: need().code, cron: timeOf(need()).cron, at: today() }, null, 1)); console.log("적어 뒀어요."); },
   }[cmd];
-  if (!go) { console.log("node gongmo.js run [학과파일] | status | pick | weekly [--chat] | booked <예약 주소>"); process.exit(1); }
+  if (!go) { console.log("node gongmo.js run [학과파일] | status | pick | weekly [--chat] | when <요일 0~6> <시> | booked <예약 주소>"); process.exit(1); }
   go();
 }
-module.exports = { server, toProfile, weekly };
+module.exports = { server, toProfile, weekly, timeOf };
