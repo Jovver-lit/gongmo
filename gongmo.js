@@ -1,0 +1,170 @@
+// 공모비서 실행:  node gongmo.js run      화면을 열고, 답을 마치면 결과를 알려 준다
+//   status 저장된 수준   pick 이번 주 공모전   weekly 매주 예약할 글   booked <예약 주소> 예약한 것 적어 두기
+const fs = require("node:fs");
+const http = require("node:http");
+const path = require("node:path");
+const { spawn, spawnSync } = require("node:child_process");
+const { parseCode, refresh, pick, reason, rated, weeklyTask, money, goLink, SITE, FIELD_ORDER } = require("./mail/pick.js");
+const { mailShape } = require("./mail/card.js");
+
+const PORT = 8791, HOME = `http://localhost:${PORT}/`;
+const PACK = ["docs", "pack"].map((d) => path.join(__dirname, d)).find((d) => fs.existsSync(d)), PROFILE = path.join(__dirname, "data", "profile.json"), BOOKED = path.join(__dirname, "data", "schedule.json");
+const TYPE = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".png": "image/png" };
+const read = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
+const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const profileOf = (file = PROFILE) => (fs.existsSync(file) ? read(file) : null);
+
+const CAMPUS = path.join(PACK, "campus.json"), LIST = path.join(PACK, "contests.json");
+//공고 목록과 교내 게시판을 최신으로 (인터넷이 안 되면 가진 것 그대로)
+async function update() {
+  if (fs.existsSync(path.join(__dirname, "campus.py"))) return; // 만드는 폴더에서는 직접 모음
+  await Promise.all([[LIST, "updated", "contests"], [CAMPUS, "checked", "schools"]].map(async ([f, day, must]) => {
+    try {
+      const d = await (await fetch(SITE + path.basename(f), { signal: AbortSignal.timeout(6000) })).json();
+      if (d[must] && (!fs.existsSync(f) || d[day] > read(f)[day])) fs.writeFileSync(f, JSON.stringify(d, null, 1));
+    } catch {}
+  }));
+}
+
+//화면에서 받은 답 → 저장할 내용
+function toProfile({ code, state }) {
+  const student = parseCode(code);
+  if (!student || typeof state?.school !== "string" || typeof state.dept !== "string" || !Array.isArray(state.taken)) return null;
+  return { saved: today(), school: state.school, dept: state.dept, code, year: student.year, team: student.team, offline: student.offline, levels: student.levels, weekly: state.weekly === "Y", taken: state.taken, state };
+}
+
+//매주 예약할 글. chat: 메일 모양을 주소로만 넣어 짧게
+function weekly(p, chat) {
+  const s = fs.existsSync(CAMPUS) && read(CAMPUS).schools[p.school], me = parseCode(p.code), now = refresh(read(LIST).contests, today(), p.school);
+  return weeklyTask(me, p.school, s ? s.boards : [], now, chat ? "" : mailShape(pick(now, me, false).slice(0, 1), me, today()));
+}
+
+//로컬 서버: 화면 보여 주기 + 답 저장 + 기다리는 대화에 알리기 + 대화 창 앞으로
+function server(file = PROFILE, back = () => {}) {
+  let waiting = [];
+  return http.createServer((req, res) => {
+    const end = (n, body = "", type = "application/json") => { res.writeHead(n, { "Content-Type": type + "; charset=utf-8", "Cache-Control": "no-store", "X-Gongmo": "1" }); res.end(body); };
+    const host = req.headers.host || "", from = req.headers.origin;
+    //다른 사이트가 몰래 읽거나 쓰지 못하게
+    if (!/^(localhost|127\.0\.0\.1):\d+$/.test(host) || (from && from !== "http://" + host)) return end(403);
+    const url = new URL(req.url, "http://" + host);
+    if (url.pathname === "/profile" && req.method === "GET") return end(200, JSON.stringify(profileOf(file)));
+    //run 이 답을 기다리는 곳 (화면에서는 못 부름)
+    if (url.pathname === "/next" && req.method === "GET" && !from) { waiting.push(res); return req.on("close", () => (waiting = waiting.filter((r) => r !== res))); }
+    if (url.pathname === "/back" && req.method === "POST" && from) { back(); return end(200, "{}"); }
+    if (url.pathname === "/profile" && req.method === "PUT") {
+      let body = "";
+      req.setEncoding("utf8").on("data", (d) => { body += d; if (body.length > 200000) req.destroy(); }).on("end", () => {
+        let p = null;
+        try { p = toProfile(JSON.parse(body)); } catch {}
+        if (!p) return end(400);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, JSON.stringify(p, null, 1));
+        end(200, JSON.stringify({ saved: p.saved, waiting: waiting.length > 0 }));
+        for (const r of waiting) r.end("saved");
+        waiting = [];
+      });
+      return;
+    }
+    let f;
+    try { f = path.join(PACK, decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname)); } catch { return end(400); }
+    if (req.method !== "GET" || !f.startsWith(PACK + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) return end(404);
+    end(200, fs.readFileSync(f), TYPE[path.extname(f)] || "text/plain");
+  });
+}
+
+function browser(url) {
+  const [cmd, args] = { win32: ["cmd", ["/c", "start", "", url]], darwin: ["open", [url]] }[process.platform] || ["xdg-open", [url]];
+  spawn(cmd, args, { stdio: "ignore" }).on("error", () => console.log("브라우저에서 직접 여세요:", url));
+}
+
+//지금 대화가 떠 있는 창 찾기: 나를 부른 프로그램을 거슬러 올라감
+const ps = (code) => spawnSync("powershell", ["-NoProfile", "-Command", code], { encoding: "utf8", timeout: 15000, windowsHide: true }).stdout?.trim() || "";
+function chatWindow() {
+  if (process.platform === "win32") return ps(`$p=${process.ppid}; for($i=0;$i -lt 15 -and $p;$i++){ $g=Get-Process -Id $p -ErrorAction SilentlyContinue; if($g -and $g.MainWindowHandle -ne 0 -and $g.ProcessName -ne 'explorer'){ $p; break }; $p=(Get-CimInstance Win32_Process -Filter "ProcessId=$p").ParentProcessId }`);
+  for (let p = process.ppid, i = 0; process.platform === "darwin" && p > 1 && i < 15; i++) {
+    const [, up, cmd] = /^\s*(\d+)\s+(.*)$/.exec(spawnSync("ps", ["-o", "ppid=,comm=", "-p", String(p)], { encoding: "utf8" }).stdout.trim()) || [];
+    const app = /^(.*?\.app)\//.exec(cmd || ""); if (app) return app[1];
+    p = Number(up);
+  }
+  return "";
+}
+function toFront(target) {
+  if (process.platform === "darwin" && target) return spawn("open", ["-a", target], { stdio: "ignore" }).on("error", () => {});
+  if (process.platform !== "win32" || !/^\d+$/.test(target)) return;
+  //Alt 를 한 번 눌러야 윈도우가 다른 창을 앞으로 꺼내 줌
+  ps(`$h=(Get-Process -Id ${target}).MainWindowHandle; Add-Type -Name W -Namespace G -MemberDefinition '[DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h,int n); [DllImport("user32.dll")] public static extern void keybd_event(byte k,byte s,int f,int e);'; if([G.W]::IsIconic($h)){[void][G.W]::ShowWindow($h,9)}; [G.W]::keybd_event(18,0,0,0); [void][G.W]::SetForegroundWindow($h); [G.W]::keybd_event(18,0,2,0)`);
+}
+
+//화면 서버: 결과를 다 볼 때까지 뒤에서 한 시간 켜 둠
+function serve(target = "") {
+  server(PROFILE, () => toFront(target)).on("error", () => process.exit(1)).listen(PORT, "127.0.0.1");
+  setTimeout(() => process.exit(0), 60 * 60000);
+}
+
+//화면을 열고 답을 저장할 때까지 기다렸다가 결과를 알려 주고 끝남
+async function run(dept) {
+  const files = read(path.join(PACK, "curriculum", "index.json")).flatMap((s) => s.depts.map((d) => d.file)).filter(Boolean);
+  if (dept && !files.includes(dept + ".json")) { console.log(`없는 학과 파일이에요. 있는 것: ${files.map((f) => f.slice(0, -5)).join(", ")}`); process.exit(1); }
+  await update();
+  const up = () => fetch(HOME + "profile", { signal: AbortSignal.timeout(2000) }).then((r) => r.ok && r.headers.get("x-gongmo") === "1", () => false);
+  if (!(await up())) {
+    spawn(process.execPath, [__filename, "serve", chatWindow()], { cwd: __dirname, detached: true, stdio: "ignore", windowsHide: true }).unref();
+    let ok = false;
+    for (let i = 0; i < 40 && !(ok = await up()); i++) await new Promise((r) => setTimeout(r, 150));
+    if (!ok) { console.log(`화면을 열지 못했어요. ${PORT}번을 다른 프로그램이 쓰고 있으면 끄고 다시 실행하세요.`); process.exit(1); }
+  }
+  const url = HOME + (dept ? `?dept=${dept}` : "");
+  console.log(`화면을 열었어요: ${url}\n답을 마치면 여기에 결과가 나와요. (40분까지 기다림)`);
+  browser(url);
+  setTimeout(() => { console.log("40분 동안 답이 없어요. 다시 하려면 run 을 실행하세요."); process.exit(1); }, 40 * 60000);
+  http.get(HOME + "next", (res) => { let t = ""; res.on("data", (d) => (t += d)).on("end", () => { if (t !== "saved") process.exit(1); console.log("\n답을 저장했어요.\n"); show(); process.exit(0); }); })
+    .on("error", () => { console.log("화면이 꺼졌어요. 다시 하려면 run 을 실행하세요."); process.exit(1); });
+}
+
+function status() {
+  const p = profileOf(), c = read(LIST), b = profileOf(BOOKED);
+  console.log(p ? `저장된 수준: 있음 (${p.saved}, ${p.school} ${p.dept}, ${p.year}학년, ${p.code})` : "저장된 수준: 없음");
+  console.log(b ? `매주 예약: 있음 (${b.at}, ${b.where || b.url})${p && b.code !== p.code ? " / 그 뒤로 수준이 바뀜, 예약을 고쳐야 함" : ""}` : "매주 예약: 없음");
+  console.log(`공고 목록: ${c.updated} 기준, 지금 모집 중 ${refresh(c.contests, today()).length}개`);
+  console.log("학과 (파일 이름이 있는 곳만 지금 쓸 수 있음):");
+  for (const s of read(path.join(PACK, "curriculum", "index.json"))) for (const d of s.depts) console.log(`- ${s.name} ${d.name}: ${d.file ? d.file.slice(0, -5) : "준비 중"}`);
+}
+
+function show() {
+  const p = profileOf();
+  if (!p) { console.log("저장된 수준이 없어요. 먼저 run 으로 화면을 여세요."); process.exit(1); }
+  const c = read(LIST), student = parseCode(p.code), now = refresh(c.contests, today(), p.school);
+  //처음 답한 날은 화면과 같게, 그 뒤로는 새 공고 먼저
+  const cards = pick(now, student, p.saved !== today());
+  console.log(`${p.school} ${p.dept} ${p.year}학년, ${p.team}, 현장 참석 ${p.offline ? "가능" : "불가"} (${p.saved} 저장)`);
+  console.log("분야별 수준: " + FIELD_ORDER.map((f, i) => `${f} ${+p.code.slice(-5)[i] || "과목 없음"}`).join(", "));
+  console.log(`공고 목록 ${c.updated} 기준, 모집 중 ${now.length}개에서 고름`);
+  for (const k of cards) {
+    const x = k.contest, left = Math.round((Date.parse(x.deadline) - Date.parse(today())) / 86400000);
+    console.log(`\n[${k.tier}] ${x.title} (${x.host})${k.relaxed.length ? " / " + k.relaxed.join(", ") : ""}\n- 주제: ${x.topic}\n- 난이도: ${reason(k, student)}\n- 마감: ${x.deadline} (${left}일 남음)${x.event ? ", " + x.event : ""}\n- 혜택: ${[money(x), ...x.benefits].filter(Boolean).join(", ") || "공고에서 확인"}\n- 인원: ${x.team_max >= 99 ? "혼자 또는 팀" : x.team_min === x.team_max ? x.team_max + "명" : `${x.team_min}~${x.team_max}명`}, ${x.offline_required ? "현장 참석 필요" : "온라인만"}\n- 얻는 것: ${x.gain}${x.check ? "\n- 확인할 것: " + x.check : ""}\n- 주소: ${goLink(x)}`);
+  }
+  const none = ["상향", "적정", "안정"].filter((t) => !cards.some((k) => k.tier === t));
+  if (none.length) console.log(`\n맞는 공모전이 없는 칸: ${none.join(", ")}`);
+  const s = fs.existsSync(CAMPUS) && read(CAMPUS).schools[p.school];
+  if (s) {
+    console.log(`\n${p.school} 게시판에서 모집 중인 글 ${s.posts.length}개 (${s.checked} 확인)`);
+    for (const x of s.posts) console.log(`- ${x.title} / ${x.deadline ? "마감 " + x.deadline : "마감은 공고에서 확인"}${x.campus ? " / " + x.campus : ""} / ${rated(x, student)} / ${x.link}`);
+    for (const x of s.failed) console.log(`- ${x.board} 게시판은 못 읽었어요. 직접 확인: ${x.link}`);
+  }
+  const b = profileOf(BOOKED);
+  console.log("\n매주 알림: " + (!p.weekly ? "안 받겠다고 함" : b?.code === p.code ? "이미 예약돼 있음 " + b.where : `받겠다고 함. 지금 이 대화에서 ${b ? "예전 예약을 고치세요" : "예약하세요"} (SKILL.md 의 '매주 예약')`));
+}
+
+const need = () => profileOf() || (console.log("저장된 수준이 없어요. 먼저 run 으로 화면을 여세요."), process.exit(1));
+if (require.main === module) {
+  const [, , cmd = "run", arg] = process.argv;
+  const go = {
+    run: () => run(arg), serve: () => serve(arg), status: () => update().then(status), pick: () => update().then(show),
+    weekly: () => console.log(weekly(need(), arg === "--chat")),
+    booked: () => { if (!arg) return console.log("예약 주소나 이름을 함께 적으세요."); fs.writeFileSync(BOOKED, JSON.stringify({ where: arg, code: need().code, at: today() }, null, 1)); console.log("적어 뒀어요."); },
+  }[cmd];
+  if (!go) { console.log("node gongmo.js run [학과파일] | status | pick | weekly [--chat] | booked <예약 주소>"); process.exit(1); }
+  go();
+}
+module.exports = { server, toProfile, weekly };

@@ -1,0 +1,233 @@
+{
+ "checked": "2026-12-22",
+ "schools": {
+  "강원대학교": {
+   "school": "강원대학교",
+   "checked": "2026-12-22",
+   "posts": [
+    {
+     "title": "짧게 찍고 길게 남기자! YCU 숏폼 공모전",
+     "link": "https://www.kangwon.ac.kr/ko/bbs/719/detail.do?pstSn=4290",
+     "board": "공모안내",
+     "posted": "2026-12-08",
+     "deadline": "2026-12-25",
+     "campus": "",
+     "level": [
+      3,
+      3
+     ],
+     "field": null,
+     "kind": "짧은 영상",
+     "note": ""
+    },
+    {
+     "title": "제6회 전국 장애-非장애 대학(원)생 창업경진대회 참가 모집 공고",
+     "link": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11749",
+     "board": "일반공지",
+     "posted": "2026-12-14",
+     "deadline": "2026-12-28",
+     "campus": "",
+     "level": [
+      2,
+      3
+     ],
+     "field": "웹·앱·SW 개발",
+     "kind": "창업·AI 웹/앱",
+     "note": "팀장이 장애 학생이어야 하고 학교 추천서가 필요해요."
+    },
+    {
+     "title": "제49회 강대문화상 공모",
+     "link": "https://www.kangwon.ac.kr/ko/bbs/719/detail.do?pstSn=4286",
+     "board": "공모안내",
+     "posted": "2026-11-25",
+     "deadline": "2026-12-31",
+     "campus": "",
+     "level": [
+      3,
+      3
+     ],
+     "field": null,
+     "kind": "글·사진·웹툰",
+     "note": ""
+    },
+    {
+     "title": "2026학년도 2학기 [좋은수업에세이] 공모전 시행 안내",
+     "link": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11706",
+     "board": "일반공지",
+     "posted": "2026-11-30",
+     "deadline": "2027-01-03",
+     "campus": "춘천",
+     "level": [
+      1,
+      2
+     ],
+     "field": null,
+     "kind": "수업 에세이",
+     "note": ""
+    },
+    {
+     "title": "2026학년도 학생설계전공 브랜드 공모전 개최 안내",
+     "link": "https://www.kangwon.ac.kr/ko/bbs/715/detail.do?pstSn=3501",
+     "board": "행사안내",
+     "posted": "2026-12-11",
+     "deadline": "2027-01-11",
+     "campus": "",
+     "level": [
+      3,
+      3
+     ],
+     "field": null,
+     "kind": "이름·로고·캐릭터 디자인",
+     "note": ""
+    },
+    {
+     "title": "[강원국제개발협력센터] 2026-2027년 SDGs 사진 공모전 「물의 증언」 접수 안내",
+     "link": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11757",
+     "board": "일반공지",
+     "posted": "2026-12-17",
+     "deadline": "2027-01-17",
+     "campus": "",
+     "level": [
+      3,
+      3
+     ],
+     "field": null,
+     "kind": "사진",
+     "note": ""
+    },
+    {
+     "title": "2026학년도 \"좋은 수업 에세이\" 공모전 공모 알림",
+     "link": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11718",
+     "board": "일반공지",
+     "posted": "2026-12-02",
+     "deadline": "",
+     "campus": "강릉 원주"
+    },
+    {
+     "title": "우리 동네 무명(無名) 공간」 명칭 아이디어 공모",
+     "link": "https://www.kangwon.ac.kr/ko/bbs/719/detail.do?pstSn=4289",
+     "board": "공모안내",
+     "posted": "2026-12-07",
+     "deadline": "",
+     "campus": ""
+    },
+    {
+     "title": "한국도로교통공단 대국민 친환경‧탄소중립 아이디어 공모전",
+     "link": "https://www.kangwon.ac.kr/ko/bbs/719/detail.do?pstSn=4288",
+     "board": "공모안내",
+     "posted": "2026-11-30",
+     "deadline": "",
+     "campus": ""
+    }
+   ],
+   "failed": [],
+   "boards": [
+    {
+     "name": "공모안내",
+     "link": "https://www.kangwon.ac.kr/ko/bbs/719/list.do"
+    },
+    {
+     "name": "일반공지",
+     "link": "https://www.kangwon.ac.kr/ko/bbs/504/list.do"
+    },
+    {
+     "name": "행사안내",
+     "link": "https://www.kangwon.ac.kr/ko/bbs/715/list.do"
+    },
+    {
+     "name": "IT대학",
+     "link": "https://it.kangwon.ac.kr/it/community/notice.do"
+    },
+    {
+     "name": "컴퓨터공학과",
+     "link": "https://cse.kangwon.ac.kr/cse/community/undergraduate-notice.do"
+    },
+    {
+     "name": "AI융합학과",
+     "link": "https://ai.kangwon.ac.kr/ai/community/notice.do"
+    }
+   ]
+  },
+  "한림대학교": {
+   "school": "한림대학교",
+   "checked": "2026-12-22",
+   "posts": [],
+   "failed": [],
+   "boards": [
+    {
+     "name": "소프트웨어학부",
+     "link": "https://sw.hallym.ac.kr/sw/3152/subview.do"
+    }
+   ]
+  },
+  "연세대학교 미래캠퍼스": {
+   "school": "연세대학교 미래캠퍼스",
+   "checked": "2026-12-22",
+   "posts": [],
+   "failed": [
+    {
+     "board": "소프트웨어학부",
+     "link": "https://sw.yonsei.ac.kr/notice"
+    }
+   ],
+   "boards": [
+    {
+     "name": "소프트웨어학부",
+     "link": "https://sw.yonsei.ac.kr/notice"
+    }
+   ]
+  },
+  "상지대학교": {
+   "school": "상지대학교",
+   "checked": "2026-12-22",
+   "posts": [],
+   "failed": [],
+   "boards": [
+    {
+     "name": "컴퓨터공학과",
+     "link": "https://www.sangji.ac.kr/cse/index.do"
+    }
+   ]
+  },
+  "가톨릭관동대학교": {
+   "school": "가톨릭관동대학교",
+   "checked": "2026-12-22",
+   "posts": [],
+   "failed": [],
+   "boards": [
+    {
+     "name": "AI소프트웨어융합학부",
+     "link": "https://www.cku.ac.kr/aisw/index.do"
+    }
+   ]
+  },
+  "경동대학교": {
+   "school": "경동대학교",
+   "checked": "2026-12-22",
+   "posts": [],
+   "failed": [],
+   "boards": [
+    {
+     "name": "일반공지",
+     "link": "https://www.kduniv.ac.kr/kor/CMS/Board/Board.do?mCode=MN245"
+    },
+    {
+     "name": "취업공지",
+     "link": "https://www.kduniv.ac.kr/kor/CMS/Board/Board.do?mCode=MN286"
+    }
+   ]
+  },
+  "한라대학교": {
+   "school": "한라대학교",
+   "checked": "2026-12-22",
+   "posts": [],
+   "failed": [],
+   "boards": [
+    {
+     "name": "컴퓨터공학과",
+     "link": "https://computer.halla.ac.kr/main/main.php"
+    }
+   ]
+  }
+ }
+}

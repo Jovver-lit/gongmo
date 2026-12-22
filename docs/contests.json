@@ -1,0 +1,1849 @@
+{
+ "updated": "2026-12-22",
+ "total": 34,
+ "contests": [
+  {
+   "id": "c029",
+   "title": "나를 지키는 1분, 디지털 호신술 챌린지",
+   "host": "세종사이버대 정보보호학과",
+   "link": "https://linkareer.com/activity/338415",
+   "deadline": "2026-12-31",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "네트워크·보안",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 120,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 2,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 1
+   },
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "보안 지식을 쉽게 설명한 첫 결과물",
+   "evidence": [
+    "대상: 일반인 & 재학생(개인⋅팀 모두 가능)",
+    "60초 이내의 영상을 제작하여"
+   ],
+   "check": "코드가 아니라 영상을 냄",
+   "topic": "생활 속 정보보호 방법 60초 영상",
+   "benefits": [
+    "최우수상 50만 원"
+   ],
+   "start": "2026-07-21",
+   "event": "",
+   "prize_text": "",
+   "apply": "",
+   "poster": "https://api.linkareer.com/attachments/896723"
+  },
+  {
+   "id": "c001",
+   "title": "2027년 AI 직무 실무 과제 경진대회",
+   "host": "우석대학교 대학일자리본부",
+   "link": "https://linkareer.com/activity/370697",
+   "deadline": "2027-01-01",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "데이터·AI·영상",
+   "eligible_years": [
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": false,
+    "4명 이상": false
+   },
+   "offline_required": false,
+   "prize": 140,
+   "team_min": 1,
+   "team_max": 1,
+   "score": {
+    "상금": 2,
+    "주최": 1,
+    "모집 대상": 2,
+    "제출물": 1
+   },
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "직무에 AI를 써 본 첫 실무 보고서",
+   "evidence": [
+    "졸업예정자 졸업생 미취업 지역청년",
+    "경진대회 출품작은 1인 1건으로 제한됩니다",
+    "교육 방법: 온라인 ZOOM"
+   ],
+   "check": "졸업예정자를 4학년으로 봄. 1~3학년이 '미취업 지역청년'에 드는지 문의 필요",
+   "topic": "직무별 AI 활용 교육을 듣고 실무 보고서 쓰기",
+   "benefits": [
+    "최우수상 30만 원"
+   ],
+   "start": "2026-12-13",
+   "event": "",
+   "prize_text": "",
+   "apply": "https://naver.me/GrgiTsSM",
+   "poster": "https://api.linkareer.com/attachments/1010665"
+  },
+  {
+   "id": "c002",
+   "title": "2026 천안시 AI 기본사회를 위한 아이디어 경진대회",
+   "host": "한국기술교육대학교 앵커사업단",
+   "link": "https://linkareer.com/activity/370190",
+   "deadline": "2027-01-02",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "데이터·AI·영상",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": false,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": true,
+   "prize": 300,
+   "team_min": 2,
+   "team_max": 4,
+   "score": {
+    "상금": 2,
+    "주최": 1,
+    "모집 대상": 2,
+    "제출물": 1
+   },
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "첫 팀 기획서와 시민 문제 해결 경험",
+   "evidence": [
+    "전국 대학(원)생 2~4인 팀",
+    "실제 서비스 개발 및 시제품 제작은 필수사항이 아닙니다",
+    "총 3일간의 오프라인 일정"
+   ],
+   "check": "",
+   "topic": "천안시 AI 기본사회를 위한 AI 활용 아이디어",
+   "benefits": [
+    "대상 150만 원 상당",
+    "멘토링"
+   ],
+   "start": "2026-12-08",
+   "event": "",
+   "prize_text": "",
+   "apply": "",
+   "poster": "https://api.linkareer.com/attachments/1008721"
+  },
+  {
+   "id": "c003",
+   "title": "데이콘 월간 해커톤: HUMAN IN THE LOOP",
+   "host": "데이콘",
+   "link": "https://linkareer.com/activity/368430",
+   "deadline": "2027-01-04",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "웹·앱·SW 개발",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": false,
+    "4명 이상": false
+   },
+   "offline_required": true,
+   "prize": 100,
+   "team_min": 1,
+   "team_max": 1,
+   "score": {
+    "상금": 2,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 2
+   },
+   "level": 3,
+   "tier_by_level": {
+    "1": null,
+    "2": "상향",
+    "3": "적정",
+    "4": "안정"
+   },
+   "gain": "기획부터 프로토타입까지 혼자 끝낸 첫 결과물",
+   "evidence": [
+    "일반인, 학생 등 누구나 참가 가능",
+    "총 상금 100만 원"
+   ],
+   "check": "1인 참가·프로토타입 제출·오프라인 발표는 대회 홈페이지(teaser.daker.ai)에서 봄. 접수 마감이 오전 10시",
+   "topic": "AI로 대회 서비스와 운영 개선하기",
+   "benefits": [
+    "대상 60만 원",
+    "채용 전형 기회"
+   ],
+   "start": "2026-12-02",
+   "event": "",
+   "prize_text": "",
+   "apply": "https://teaser.daker.ai/dacon-human-in-the-loop",
+   "poster": "https://api.linkareer.com/attachments/1002609"
+  },
+  {
+   "id": "c010",
+   "title": "AI Co-Scientist Challenge Korea 2027",
+   "host": "과학기술정보통신부",
+   "link": "https://linkareer.com/activity/371415",
+   "deadline": "2027-01-07",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "데이터·AI·영상",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 3200,
+   "team_min": 1,
+   "team_max": 6,
+   "score": {
+    "상금": 3,
+    "주최": 3,
+    "모집 대상": 3,
+    "제출물": 3
+   },
+   "level": 4,
+   "tier_by_level": {
+    "1": null,
+    "2": null,
+    "3": "상향",
+    "4": "적정"
+   },
+   "gain": "연구를 돕는 AI 에이전트를 만들어 본 경험",
+   "evidence": [
+    "국내·외 누구나, 개인 또는 팀(대표 포함 최대 6명)",
+    "이공계 학·석·박사여야 함 (재학생·휴학생·수료생·27년 2월 졸업예정자 포함)",
+    "Track2: AI Agent, 기술보고서, Docker 이미지"
+   ],
+   "check": "Track1 기준. Track2는 도메인 연구자와 팀 구성이 원칙. 접수 때는 연구계획서, 본선에서 결과물 제출. 본선 장소가 공고에 없음(시상식은 일산)",
+   "topic": "AI로 과학기술 문제 해결하기",
+   "benefits": [
+    "대상 500만 원",
+    "본선 GPU 지원"
+   ],
+   "start": "2026-12-11",
+   "event": "",
+   "prize_text": "",
+   "apply": "https://aifactory.space/ko",
+   "poster": "https://api.linkareer.com/attachments/1013981"
+  },
+  {
+   "id": "c004",
+   "title": "DEEPX NPU Physical AI Challenge 2027",
+   "host": "딥엑스·한국AI반도체팹리스산업협회·서울대 AI반도체대학원사업단",
+   "link": "https://linkareer.com/activity/372187",
+   "deadline": "2027-01-08",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "시스템·임베디드",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": true,
+   "prize": 4000,
+   "team_min": 1,
+   "team_max": 5,
+   "score": {
+    "상금": 3,
+    "주최": 2,
+    "모집 대상": 2,
+    "제출물": 3
+   },
+   "level": 4,
+   "tier_by_level": {
+    "1": null,
+    "2": null,
+    "3": "상향",
+    "4": "적정"
+   },
+   "gain": "실제 기기에서 도는 AI를 만든 첫 임베디드 결과물",
+   "evidence": [
+    "국내외 대학 학부생, 대학원생, 휴학생",
+    "개인 또는 5명 이하의 팀",
+    "상위 8팀 실물 시연, 발표 및 질의응답"
+   ],
+   "check": "접수는 12/28부터, 마감일은 18:00까지. 주최 종류(기업·협회·대학 공동)를 2점으로 봄",
+   "topic": "AI 반도체(NPU)로 실제 기기에서 도는 AI 만들기",
+   "benefits": [
+    "대상 1,000만 원",
+    "본선 개발키트"
+   ],
+   "start": "2026-12-28",
+   "event": "",
+   "prize_text": "",
+   "apply": "",
+   "poster": "https://api.linkareer.com/attachments/1017784"
+  },
+  {
+   "id": "c005",
+   "title": "제2회 Superb AI X BDAI Vision AI 해커톤",
+   "host": "Superb AI·BDAI",
+   "link": "https://linkareer.com/activity/365130",
+   "deadline": "2027-01-10",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "데이터·AI·영상",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": true,
+   "prize": 100,
+   "team_min": 1,
+   "team_max": 4,
+   "score": {
+    "상금": 2,
+    "주최": 1,
+    "모집 대상": 2,
+    "제출물": 2
+   },
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "데이터 라벨링부터 데모까지 해 본 첫 비전 AI 결과물",
+   "evidence": [
+    "데이터·AI에 관심 있는 대학(원)생 및 취업 준비생",
+    "개인 또는 최대 4인 팀",
+    "온라인 개발 및 오프라인 최종 발표 진행"
+   ],
+   "check": "",
+   "topic": "산업 문제를 푸는 비전 AI 데모 만들기",
+   "benefits": [
+    "대상 50만 원",
+    "현직자 멘토링"
+   ],
+   "start": "2026-11-16",
+   "event": "",
+   "prize_text": "",
+   "apply": "https://bdai.co.kr/accounts/l/DSXP9CCBMA/",
+   "poster": "https://api.linkareer.com/attachments/990718"
+  },
+  {
+   "id": "c006",
+   "title": "GenRank.com 개발 공모전 2027",
+   "host": "어크로스",
+   "link": "https://linkareer.com/activity/371996",
+   "deadline": "2027-01-11",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "웹·앱·SW 개발",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 1000,
+   "team_min": 1,
+   "team_max": 4,
+   "score": {
+    "상금": 3,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 3
+   },
+   "level": 4,
+   "tier_by_level": {
+    "1": null,
+    "2": null,
+    "3": "상향",
+    "4": "적정"
+   },
+   "gain": "API를 써서 실제로 배포한 첫 서비스",
+   "evidence": [
+    "만 14세 이상 국내 거주자",
+    "개인 또는 2~4인 팀",
+    "배포한 주소, GitHub 공개 저장소의 커밋 주소"
+   ],
+   "check": "개발·영상 두 부문 중 개발만 봄. 상금은 두 부문 합계",
+   "topic": "GenRank API로 앱·웹 서비스·게임 만들기",
+   "benefits": [
+    "개발 1위 300만 원"
+   ],
+   "start": "2026-12-21",
+   "event": "",
+   "prize_text": "",
+   "apply": "https://www.genrank.com/ko-kr/contest",
+   "poster": "https://api.linkareer.com/attachments/1016717"
+  },
+  {
+   "id": "c007",
+   "title": "키움증권 제1회 AI 트레이딩 에이전트 해커톤",
+   "host": "키움증권",
+   "link": "https://linkareer.com/activity/371394",
+   "deadline": "2027-01-22",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "데이터·AI·영상",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": false
+   },
+   "offline_required": true,
+   "prize": 1000,
+   "team_min": 1,
+   "team_max": 3,
+   "score": {
+    "상금": 3,
+    "주최": 3,
+    "모집 대상": 2,
+    "제출물": 2
+   },
+   "level": 4,
+   "tier_by_level": {
+    "1": null,
+    "2": null,
+    "3": "상향",
+    "4": "적정"
+   },
+   "gain": "24시간 안에 AI 에이전트를 만들어 본 첫 해커톤 경험",
+   "evidence": [
+    "국내 대학(원) 재·휴학생, 수료생, 졸업유예생",
+    "개인 또는 최대 3인 팀",
+    "24시간 해커톤"
+   ],
+   "check": "본선 장소가 공고 글에 없음. 현장으로 보고 넣었으니 확인 필요",
+   "topic": "스스로 투자하는 AI 에이전트 만들기 (모의투자)",
+   "benefits": [
+    "1등 500만 원",
+    "체험형 인턴 기회"
+   ],
+   "start": "2026-12-17",
+   "event": "",
+   "prize_text": "",
+   "apply": "https://openapi.kiwoom.com/m/hackathon/hackathonIntro?dummyVal=0",
+   "poster": "https://api.linkareer.com/attachments/1015752"
+  },
+  {
+   "id": "c008",
+   "title": "첫선 제1회 AI 창작·메이커 등단전",
+   "host": "첫선",
+   "link": "https://linkareer.com/activity/371144",
+   "deadline": "2027-01-31",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "웹·앱·SW 개발",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 20,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 3
+   },
+   "level": 3,
+   "tier_by_level": {
+    "1": null,
+    "2": "상향",
+    "3": "적정",
+    "4": "안정"
+   },
+   "gain": "내가 만든 서비스를 남에게 평가받아 본 첫 경험",
+   "evidence": [
+    "만 14세 이상, AI를 활용해 만든 창작물·서비스·메이커 프로젝트",
+    "방문자 투표 60% + 운영팀 심사 40%"
+   ],
+   "check": "팀 인원은 '소규모 팀'이라고만 적혀 있음",
+   "topic": "AI로 만든 창작물·서비스·메이커 작품",
+   "benefits": [
+    "1등 10만 원",
+    "출품비 없음"
+   ],
+   "start": "2026-12-12",
+   "event": "",
+   "prize_text": "",
+   "apply": "",
+   "poster": "https://api.linkareer.com/attachments/1013045"
+  },
+  {
+   "id": "c009",
+   "title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'",
+   "host": "컴투스",
+   "link": "https://linkareer.com/activity/372077",
+   "deadline": "2027-02-25",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "웹·앱·SW 개발",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": true,
+   "prize": 4000,
+   "team_min": 1,
+   "team_max": 10,
+   "score": {
+    "상금": 3,
+    "주최": 2,
+    "모집 대상": 3,
+    "제출물": 2
+   },
+   "level": 4,
+   "tier_by_level": {
+    "1": null,
+    "2": null,
+    "3": "상향",
+    "4": "적정"
+   },
+   "gain": "기획서와 플레이 영상이 있는 첫 게임 결과물",
+   "evidence": [
+    "게임 제작에 관심 있는 학생 혹은 일반인(만 14세 이상 개인 혹은 10인 이내 팀)",
+    "게임 기획서(자율 양식) 제출",
+    "실행 가능한 프로토타입 빌드를 제출하고 PT 발표에 참여해야 합니다"
+   ],
+   "check": "PT 발표 장소가 공고 글에 없음. 현장으로 보고 넣었으니 확인 필요",
+   "topic": "모바일·PC·웹 창작 게임",
+   "benefits": [
+    "대상 2,000만 원",
+    "입사 지원 가산점"
+   ],
+   "start": "2026-12-23",
+   "event": "",
+   "prize_text": "",
+   "apply": "",
+   "poster": "https://api.linkareer.com/attachments/1017414"
+  },
+  {
+   "id": "c014",
+   "title": "코드포스 Good Bye 2026",
+   "host": "Codeforces",
+   "link": "https://codeforces.com/contests",
+   "deadline": "2026-12-29",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "알고리즘·문제해결",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": false,
+    "4명 이상": false
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 1,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 3
+   },
+   "level": 3,
+   "tier_by_level": {
+    "1": null,
+    "2": "상향",
+    "3": "적정",
+    "4": "안정"
+   },
+   "gain": "세계 참가자와 겨룬 어려운 문제 풀이 기록",
+   "evidence": [
+    "Good Bye 2026"
+   ],
+   "check": "이름과 시작 시각만 공식 일정에서 확인. 난이도는 대회 등급 이름으로 봄",
+   "topic": "정해진 시간 안에 알고리즘 문제 풀기 (영어)",
+   "benefits": [
+    "실력 점수(레이팅)"
+   ],
+   "start": "",
+   "event": "12월 29일 23:35 시작",
+   "prize_text": "",
+   "apply": "",
+   "poster": ""
+  },
+  {
+   "id": "c011",
+   "title": "앳코더 입문 대회 491회 (ABC 491)",
+   "host": "AtCoder",
+   "link": "https://atcoder.jp/contests/abc491?lang=en",
+   "deadline": "2027-01-02",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "알고리즘·문제해결",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": false,
+    "4명 이상": false
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 1,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 1,
+    "제출물": 1
+   },
+   "level": 1,
+   "tier_by_level": {
+    "1": "적정",
+    "2": "안정",
+    "3": null,
+    "4": null
+   },
+   "gain": "시간 안에 문제를 끝까지 풀어 본 첫 대회 기록",
+   "evidence": [
+    "Can Participate: All",
+    "初心者でも気軽に参加できるコンテストです"
+   ],
+   "check": "대회 중에는 생성형 AI를 쓸 수 없음",
+   "topic": "100분 동안 알고리즘 문제 풀기 (영어)",
+   "benefits": [
+    "참가 무료",
+    "실력 점수(레이팅)"
+   ],
+   "start": "",
+   "event": "1월 2일 21:00~22:40",
+   "prize_text": "",
+   "apply": "",
+   "poster": ""
+  },
+  {
+   "id": "c018",
+   "title": "가이아스페이스 페리헬리온 CTF 2027",
+   "host": "GaianSpace",
+   "link": "https://ctftime.org/event/3492",
+   "deadline": "2027-01-03",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "네트워크·보안",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 2
+   },
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "우주 시스템 보안까지 다뤄 본 풀이 기록",
+   "evidence": [
+    "Varied difficulties ensure fun for all skill levels"
+   ],
+   "check": "인원 제한이 안 적혀 있음",
+   "topic": "우주·지상 시스템 보안 문제 풀기 (영어)",
+   "benefits": [
+    "3등까지 비트코인 소액"
+   ],
+   "start": "",
+   "event": "1월 3일 03:00 ~ 1월 4일 03:00",
+   "prize_text": "",
+   "apply": "https://gaian.space/ctf",
+   "poster": ""
+  },
+  {
+   "id": "c015",
+   "title": "코드포스 Hello 2027",
+   "host": "Codeforces",
+   "link": "https://codeforces.com/contests",
+   "deadline": "2027-01-05",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "알고리즘·문제해결",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": false,
+    "4명 이상": false
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 1,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 3
+   },
+   "level": 3,
+   "tier_by_level": {
+    "1": null,
+    "2": "상향",
+    "3": "적정",
+    "4": "안정"
+   },
+   "gain": "세계 참가자와 겨룬 어려운 문제 풀이 기록",
+   "evidence": [
+    "Hello 2027"
+   ],
+   "check": "이름과 시작 시각만 공식 일정에서 확인. 난이도는 대회 등급 이름으로 봄",
+   "topic": "정해진 시간 안에 알고리즘 문제 풀기 (영어)",
+   "benefits": [
+    "실력 점수(레이팅)"
+   ],
+   "start": "",
+   "event": "1월 5일 23:35 시작",
+   "prize_text": "",
+   "apply": "",
+   "poster": ""
+  },
+  {
+   "id": "c016",
+   "title": "코드포스 디비전 2 라운드 (1월 7일)",
+   "host": "Codeforces",
+   "link": "https://codeforces.com/contests",
+   "deadline": "2027-01-07",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "알고리즘·문제해결",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": false,
+    "4명 이상": false
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 1,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 2
+   },
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "중급 알고리즘을 시간 안에 푼 기록",
+   "evidence": [
+    "Codeforces Round (Div. 2)"
+   ],
+   "check": "이름과 시작 시각만 공식 일정에서 확인. 난이도는 대회 등급 이름으로 봄",
+   "topic": "정해진 시간 안에 알고리즘 문제 풀기 (영어)",
+   "benefits": [
+    "실력 점수(레이팅)"
+   ],
+   "start": "",
+   "event": "1월 7일 23:35 시작",
+   "prize_text": "",
+   "apply": "",
+   "poster": ""
+  },
+  {
+   "id": "c019",
+   "title": "베어캣 CTF 2027",
+   "host": "신시내티대 Cyber@UC",
+   "link": "https://ctftime.org/event/3542",
+   "deadline": "2027-01-07",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "네트워크·보안",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 1,
+    "제출물": 2
+   },
+   "level": 1,
+   "tier_by_level": {
+    "1": "적정",
+    "2": "안정",
+    "3": null,
+    "4": null
+   },
+   "gain": "첫 해킹 방어 대회 풀이 기록",
+   "evidence": [
+    "We encourage beginners as well as hardcore competitors to participate",
+    "there will be prizes only for those participating in person"
+   ],
+   "check": "상은 현장 참가자만 받음",
+   "topic": "해킹 방어 문제 풀기, 초보 환영 (영어)",
+   "benefits": [
+    "온라인 참가 가능"
+   ],
+   "start": "",
+   "event": "1월 7일 02:00 ~ 1월 8일 02:00",
+   "prize_text": "",
+   "apply": "https://bearcatctf.io/",
+   "poster": ""
+  },
+  {
+   "id": "c012",
+   "title": "앳코더 입문 대회 492회 (ABC 492)",
+   "host": "AtCoder",
+   "link": "https://atcoder.jp/contests/abc492?lang=en",
+   "deadline": "2027-01-09",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "알고리즘·문제해결",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": false,
+    "4명 이상": false
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 1,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 1,
+    "제출물": 1
+   },
+   "level": 1,
+   "tier_by_level": {
+    "1": "적정",
+    "2": "안정",
+    "3": null,
+    "4": null
+   },
+   "gain": "시간 안에 문제를 끝까지 풀어 본 첫 대회 기록",
+   "evidence": [
+    "Can Participate: All",
+    "初心者でも気軽に参加できるコンテストです"
+   ],
+   "check": "대회 중에는 생성형 AI를 쓸 수 없음",
+   "topic": "100분 동안 알고리즘 문제 풀기 (영어)",
+   "benefits": [
+    "참가 무료",
+    "실력 점수(레이팅)"
+   ],
+   "start": "",
+   "event": "1월 9일 21:00~22:40",
+   "prize_text": "",
+   "apply": "",
+   "poster": ""
+  },
+  {
+   "id": "c020",
+   "title": "UofT CTF 2027",
+   "host": "토론토대 UofTCTF",
+   "link": "https://ctftime.org/event/3508",
+   "deadline": "2027-01-09",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "네트워크·보안",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 3
+   },
+   "level": 3,
+   "tier_by_level": {
+    "1": null,
+    "2": "상향",
+    "3": "적정",
+    "4": "안정"
+   },
+   "gain": "국제 대회에서 겨룬 보안 문제 풀이 기록",
+   "evidence": [
+    "jeopardy-style CTF with classic categories like web, pwn, crypto, rev, forensics, and misc"
+   ],
+   "check": "CTFtime 비중 50으로 어려운 대회로 봄",
+   "topic": "웹·암호·리버싱 등 해킹 방어 문제 (영어)",
+   "benefits": [
+    "상금 추후 공개"
+   ],
+   "start": "",
+   "event": "1월 9일 09:00 ~ 1월 11일 09:00",
+   "prize_text": "",
+   "apply": "https://ctf.uoftctf.org/",
+   "poster": ""
+  },
+  {
+   "id": "c013",
+   "title": "앳코더 정규 대회 235회 (ARC 235)",
+   "host": "AtCoder·ALGO ARTIS",
+   "link": "https://atcoder.jp/contests/arc235?lang=en",
+   "deadline": "2027-01-10",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "알고리즘·문제해결",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": false,
+    "4명 이상": false
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 1,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 2
+   },
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "응용 알고리즘을 시간 안에 구현한 기록",
+   "evidence": [
+    "Can Participate: All",
+    "Rated Range: 800 - 2399"
+   ],
+   "check": "대회 중에는 생성형 AI를 쓸 수 없음",
+   "topic": "120분 동안 알고리즘 문제 풀기 (영어)",
+   "benefits": [
+    "참가 무료",
+    "실력 점수(레이팅)"
+   ],
+   "start": "",
+   "event": "1월 10일 21:00~23:00",
+   "prize_text": "",
+   "apply": "",
+   "poster": ""
+  },
+  {
+   "id": "c034",
+   "title": "해크스터 정크 드로어 대회",
+   "host": "Hackster.io",
+   "link": "https://www.hackster.io/contests/junkdrawer26",
+   "deadline": "2027-01-10",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "시스템·임베디드",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 210,
+   "team_min": 1,
+   "team_max": 5,
+   "score": {
+    "상금": 2,
+    "주최": 2,
+    "모집 대상": 3,
+    "제출물": 2
+   },
+   "level": 3,
+   "tier_by_level": {
+    "1": null,
+    "2": "상향",
+    "3": "적정",
+    "4": "안정"
+   },
+   "gain": "부품을 직접 연결해 만든 작품과 설명서",
+   "evidence": [
+    "Your team is no more than 5 members per entry",
+    "Submissions close January 10, 2027 at 11:59 PM PST"
+   ],
+   "check": "성인만 참가. 영어로 제작 과정을 적어야 함",
+   "topic": "남는 부품으로 만드는 전자 작품 (영어)",
+   "benefits": [
+    "부문별 500달러 상당"
+   ],
+   "start": "2026-11-16",
+   "event": "",
+   "prize_text": "총 1,500달러 상당",
+   "apply": "",
+   "poster": ""
+  },
+  {
+   "id": "c031",
+   "title": "클라우드9 × 젯브레인스 해커톤 2026",
+   "host": "Cloud9·JetBrains",
+   "link": "https://blog.jetbrains.com/blog/2026/11/17/sky-s-the-limit-the-cloud9-jetbrains-global-hackathon-is-back/",
+   "deadline": "2027-01-12",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "웹·앱·SW 개발",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 3500,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 3,
+    "주최": 2,
+    "모집 대상": 3,
+    "제출물": 3
+   },
+   "level": 4,
+   "tier_by_level": {
+    "1": null,
+    "2": null,
+    "3": "상향",
+    "4": "적정"
+   },
+   "gain": "e스포츠 데이터를 쓴 공개 결과물",
+   "evidence": [
+    "public code repository with an open-source license",
+    "January 12, 2027, at 11:00 am Pacific Time"
+   ],
+   "check": "한국 참가 자격은 대회 규칙에서 확인 필요. 마감은 한국 시각 1월 13일 04:00",
+   "topic": "발로란트·롤 전략 도구나 미니게임 (영어)",
+   "benefits": [
+    "부문 1등 6,000달러",
+    "GDC 참가"
+   ],
+   "start": "2026-11-17",
+   "event": "",
+   "prize_text": "총 25,000달러",
+   "apply": "https://cloud9.devpost.com/",
+   "poster": ""
+  },
+  {
+   "id": "c021",
+   "title": "엔트로피 CTF",
+   "host": "Rare Byte Hub",
+   "link": "https://ctftime.org/event/3544",
+   "deadline": "2027-01-16",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "네트워크·보안",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 2
+   },
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "팀으로 보안 문제를 나눠 푼 경험",
+   "evidence": [
+    "difficulty levels ranging from beginner-friendly to advanced"
+   ],
+   "check": "상금은 안 적혀 있음",
+   "topic": "팀으로 푸는 해킹 방어 문제 (영어)",
+   "benefits": [
+    "입문~고급 문제"
+   ],
+   "start": "",
+   "event": "1월 16일 21:00 ~ 1월 17일 21:00",
+   "prize_text": "",
+   "apply": "https://ctf.rarebytehub.com/events/entropy",
+   "poster": ""
+  },
+  {
+   "id": "c017",
+   "title": "캐글 산타 2026: 요정 계산기",
+   "host": "Kaggle",
+   "link": "https://www.kaggle.com/competitions/santa-2026",
+   "deadline": "2027-01-21",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "알고리즘·문제해결",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 7000,
+   "team_min": 1,
+   "team_max": 5,
+   "score": {
+    "상금": 3,
+    "주최": 3,
+    "모집 대상": 3,
+    "제출물": 3
+   },
+   "level": 4,
+   "tier_by_level": {
+    "1": null,
+    "2": null,
+    "3": "상향",
+    "4": "적정"
+   },
+   "gain": "최적화 알고리즘을 오래 다듬어 본 결과물",
+   "evidence": [
+    "Entry Deadline is January 21, 2027",
+    "First Prize: $12,000"
+   ],
+   "check": "검색 결과로 확인. 팀 최대 5명은 소개 글에서 본 값이라 규칙에서 확인 필요",
+   "topic": "연말 최적화 퍼즐을 코드로 풀기 (영어)",
+   "benefits": [
+    "1등 12,000달러"
+   ],
+   "start": "",
+   "event": "최종 제출 1월 28일까지",
+   "prize_text": "총 5만 달러",
+   "apply": "",
+   "poster": ""
+  },
+  {
+   "id": "c022",
+   "title": "퀘스트콘 CTF 2027",
+   "host": "OWASP 학생 지부 (인도 PCCoE)",
+   "link": "https://ctftime.org/event/3545",
+   "deadline": "2027-01-23",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "네트워크·보안",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 24,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 2
+   },
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "24시간 동안 보안 문제를 푼 기록",
+   "evidence": [
+    "open to cybersecurity enthusiasts worldwide, from beginners to experienced players"
+   ],
+   "check": "인원 제한이 안 적혀 있음",
+   "topic": "24시간 온라인 해킹 방어 대회 (영어)",
+   "benefits": [
+    "1등 7,000루피"
+   ],
+   "start": "",
+   "event": "1월 23일 13:30 ~ 1월 24일 13:30",
+   "prize_text": "총 15,000루피",
+   "apply": "https://questcon.ctf7.com/",
+   "poster": ""
+  },
+  {
+   "id": "c030",
+   "title": "트윌리오 음성 AI 해커톤",
+   "host": "Twilio",
+   "link": "https://twilio.devpost.com/",
+   "deadline": "2027-01-25",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "웹·앱·SW 개발",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 4200,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 3,
+    "주최": 3,
+    "모집 대상": 3,
+    "제출물": 3
+   },
+   "level": 4,
+   "tier_by_level": {
+    "1": null,
+    "2": null,
+    "3": "상향",
+    "4": "적정"
+   },
+   "gain": "음성 AI를 붙인 실제 서비스",
+   "evidence": [
+    "Twilio Voice AI Hackathon",
+    "Dec 01, 2026 - Jan 25, 2027"
+   ],
+   "check": "공식 규칙 페이지가 자동 읽기를 막아, 참가 자격은 소개 글 여러 곳으로 확인. 성인만, 일부 나라 제외(한국은 제외 목록에 없음)",
+   "topic": "전화로 대화하는 음성 AI 서비스 (영어)",
+   "benefits": [
+    "부문 1등 7,500달러"
+   ],
+   "start": "2026-12-01",
+   "event": "",
+   "prize_text": "총 3만 달러",
+   "apply": "https://twilio.devpost.com/",
+   "poster": ""
+  },
+  {
+   "id": "c023",
+   "title": "로스트릭스 CTF 2027",
+   "host": "Rawstrix",
+   "link": "https://ctftime.org/event/3530",
+   "deadline": "2027-01-26",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "네트워크·보안",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 4,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 2
+   },
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "네트워크·클라우드까지 넓게 푼 보안 기록",
+   "evidence": [
+    "Solo or teams of up to 4, open to players from every country",
+    "from entry level to hard"
+   ],
+   "check": "",
+   "topic": "웹·네트워크·클라우드·IoT 보안 문제 (영어)",
+   "benefits": [
+    "우승 팀 자격증 응시권"
+   ],
+   "start": "",
+   "event": "1월 26일 13:30 ~ 1월 27일 13:30",
+   "prize_text": "",
+   "apply": "https://rawstrix.com/ctf/",
+   "poster": ""
+  },
+  {
+   "id": "c024",
+   "title": "BITS CTF 2027",
+   "host": "인도 BITS Goa BITSkrieg",
+   "link": "https://ctftime.org/event/3533",
+   "deadline": "2027-02-05",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "네트워크·보안",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 2
+   },
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "이틀 동안 보안 문제에 매달린 기록",
+   "evidence": [
+    "caters to all skill levels",
+    "The event will be fully online"
+   ],
+   "check": "인원 제한이 안 적혀 있음",
+   "topic": "48시간 온라인 해킹 방어 대회 (영어)",
+   "benefits": [
+    "상금 추후 공개"
+   ],
+   "start": "",
+   "event": "2월 5일 15:30 ~ 2월 7일 15:30",
+   "prize_text": "",
+   "apply": "https://ctf.bitskrieg.in/",
+   "poster": ""
+  },
+  {
+   "id": "c025",
+   "title": "LA CTF 2027",
+   "host": "UCLA ACM Cyber",
+   "link": "https://ctftime.org/event/3515",
+   "deadline": "2027-02-20",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "네트워크·보안",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 3
+   },
+   "level": 3,
+   "tier_by_level": {
+    "1": null,
+    "2": "상향",
+    "3": "적정",
+    "4": "안정"
+   },
+   "gain": "큰 국제 대회 보안 풀이 기록",
+   "evidence": [
+    "LA CTF has challenges for all skill levels"
+   ],
+   "check": "CTFtime 비중 76으로 어려운 대회로 봄",
+   "topic": "웹·암호·시스템 해킹 문제 풀기 (영어)",
+   "benefits": [
+    "온라인 참가 가능"
+   ],
+   "start": "",
+   "event": "2월 20일 11:00 ~ 2월 22일 11:00",
+   "prize_text": "",
+   "apply": "https://lac.tf/",
+   "poster": ""
+  },
+  {
+   "id": "c032",
+   "title": "캐글 제너럴리스트 게이밍 에이전트",
+   "host": "GARC·Kaggle",
+   "link": "https://generalistgaming.org/competition/",
+   "deadline": "2027-02-22",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "데이터·AI·영상",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 7000,
+   "team_min": 1,
+   "team_max": 5,
+   "score": {
+    "상금": 3,
+    "주최": 3,
+    "모집 대상": 3,
+    "제출물": 3
+   },
+   "level": 4,
+   "tier_by_level": {
+    "1": null,
+    "2": null,
+    "3": "상향",
+    "4": "적정"
+   },
+   "gain": "게임하는 AI를 직접 학습시킨 결과물",
+   "evidence": [
+    "Submit one notebook that plays all 32 games offline on a single GPU",
+    "1 March 2027"
+   ],
+   "check": "참가 신청은 2월 22일까지. 성인 기준은 규칙에서 확인 필요",
+   "topic": "처음 보는 게임 32개를 하는 AI 만들기 (영어)",
+   "benefits": [
+    "1등 16,000달러"
+   ],
+   "start": "",
+   "event": "최종 제출 3월 1일까지",
+   "prize_text": "총 5만 달러",
+   "apply": "https://www.kaggle.com/competitions/generalist-gaming-agent",
+   "poster": ""
+  },
+  {
+   "id": "c026",
+   "title": "널오리진 CTF 2027 예선: 우주 편",
+   "host": "CyberXoX",
+   "link": "https://ctftime.org/event/3528",
+   "deadline": "2027-02-27",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "네트워크·보안",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 2
+   },
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "위성 통신 보안을 다뤄 본 기록",
+   "evidence": [
+    "Online, open to everyone from any country: students, professionals"
+   ],
+   "check": "인원 제한이 안 적혀 있음",
+   "topic": "위성·지상국 등 우주 시스템 보안 (영어)",
+   "benefits": [
+    "참가 무료"
+   ],
+   "start": "",
+   "event": "2월 27일 13:30 ~ 2월 28일 01:30",
+   "prize_text": "",
+   "apply": "https://cyberhx.com/events/beyond-the-earth",
+   "poster": ""
+  },
+  {
+   "id": "c027",
+   "title": "EHAX CTF 2027",
+   "host": "EHAX",
+   "link": "https://ctftime.org/event/3522",
+   "deadline": "2027-02-27",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "네트워크·보안",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 2
+   },
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "AI·IoT 보안까지 다룬 풀이 기록",
+   "evidence": [
+    "Team size: no limit",
+    "36 hour long jeopardy style capture the flag competition"
+   ],
+   "check": "",
+   "topic": "암호·웹·리버싱·AI 보안 문제 (영어)",
+   "benefits": [
+    "상금 추후 공개"
+   ],
+   "start": "",
+   "event": "2월 27일 15:30 ~ 3월 1일 03:30",
+   "prize_text": "",
+   "apply": "https://ctf.ehax.in/",
+   "poster": ""
+  },
+  {
+   "id": "c033",
+   "title": "캐글 노바티스 유방암 진행 예측",
+   "host": "Novartis·Kaggle",
+   "link": "https://www.kaggle.com/competitions/novartis-breastcancer",
+   "deadline": "2027-03-11",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "데이터·AI·영상",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 7000,
+   "team_min": 1,
+   "team_max": 5,
+   "score": {
+    "상금": 3,
+    "주최": 3,
+    "모집 대상": 3,
+    "제출물": 3
+   },
+   "level": 4,
+   "tier_by_level": {
+    "1": null,
+    "2": null,
+    "3": "상향",
+    "4": "적정"
+   },
+   "gain": "의료 데이터 예측 모델 결과물",
+   "evidence": [
+    "start date of December 17, 2026"
+   ],
+   "check": "마감일이 소개 글마다 달라(3월 11일·18일) 이른 날로 적음. 팀 인원은 규칙에서 확인 필요",
+   "topic": "환자 데이터로 유방암 진행 예측하기 (영어)",
+   "benefits": [
+    "1등 12,000달러"
+   ],
+   "start": "2026-12-17",
+   "event": "",
+   "prize_text": "총 5만 달러",
+   "apply": "",
+   "poster": ""
+  },
+  {
+   "id": "c028",
+   "title": "저지 CTF 7회",
+   "host": "뉴저지공대 NICC",
+   "link": "https://ctftime.org/event/3458",
+   "deadline": "2027-03-14",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "네트워크·보안",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 1,
+    "제출물": 2
+   },
+   "level": 1,
+   "tier_by_level": {
+    "1": "적정",
+    "2": "안정",
+    "3": null,
+    "4": null
+   },
+   "gain": "보안 기초 문제를 끝까지 푼 기록",
+   "evidence": [
+    "beginner-friendly Capture the Flag competition",
+    "Online if unable to attend in-person"
+   ],
+   "check": "인원 제한이 안 적혀 있음",
+   "topic": "초보에게 맞춘 해킹 방어 문제 (영어)",
+   "benefits": [
+    "온라인 참가 가능"
+   ],
+   "start": "",
+   "event": "3월 14일 02:00 ~ 3월 15일 01:00",
+   "prize_text": "",
+   "apply": "https://ctf.jerseyctf.com/",
+   "poster": ""
+  }
+ ]
+}
