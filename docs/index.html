@@ -90,15 +90,23 @@ article .top{background:var(--c);color:var(--t);padding:20px 0 0;display:grid;gr
 .relax{display:inline-block;margin-top:8px;background:var(--gold);color:#18213f;border-radius:14px;padding:3px 12px;font-weight:700;font-size:14px}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}dt{font-size:14px;color:var(--soft)}dd{font-weight:500}.big{font-size:26px}.wide{grid-column:1/-1}
 .body>.btn{margin-top:auto}.body details dl{padding:6px 0 4px}
+.why{background:var(--bg);border-radius:18px;padding:16px;display:grid;gap:12px;font-size:15px;line-height:1.5}.why h4{margin:0;font:400 20px/1.2 "Jua","Noto Sans KR",sans-serif}.why>p>b{display:block}.why details p{margin-top:12px}.why summary{min-height:32px}
+.facts{list-style:none;margin:6px 0 0;padding:0}.facts li{display:grid;grid-template-columns:62px minmax(0,1fr) 50px;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}.facts span{font-size:14px;color:var(--soft)}
+.dots3{display:flex;gap:4px}.dots3 i{width:12px;height:12px;border-radius:6px;border:2px solid #d8423f}.dots3 i.on{background:#d8423f}
+#rule table{border-collapse:collapse;width:100%;max-width:760px;font-size:15px;line-height:1.4}#rule th,#rule td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}#rule thead th{border:0}#rule p{margin:4px 0 12px;max-width:46em}
 .turn{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}.turn button{width:48px;padding:0;font-size:20px}.dots{display:flex;gap:7px}.dots i{width:10px;height:10px;border-radius:5px;background:var(--line)}.dots i.on{width:26px;background:var(--gold)}
 #big{border:0;padding:0;background:none;max-width:100vw;max-height:100vh}#big::backdrop{background:rgba(0,0,0,.85)}#big img{display:block;max-width:94vw;max-height:92vh;cursor:zoom-out}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}
 summary::before{content:"+";width:1.2em;font-size:20px}details[open] summary::before{content:"−"}
-/*내 수준*/
-#best{text-wrap:balance}#levels{display:grid;gap:4px;margin:18px 0 12px}
-#levels>div{display:grid;grid-template-columns:minmax(90px,190px) 130px minmax(0,1fr) minmax(150px,280px);gap:4px 24px;align-items:center;min-height:52px}
-#levels strong{font:400 40px/1 "Jua","Noto Sans KR",sans-serif;white-space:nowrap}#levels small{font-size:21px;margin-left:8px}#levels .no strong{font-size:21px;color:var(--soft)}#levels p{font-size:15px;line-height:1.4}
-.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.bar i{height:22px;background:var(--fill)}.bar i:first-child{border-radius:11px 0 0 11px}.bar i:last-child{border-radius:0 11px 11px 0}.bar i.on{background:var(--sky)}.bar i.top{background:var(--gold);padding:0}
+/*내 수준: 누르면 근거와 다음 단계*/
+#best{text-wrap:balance}#levels{margin:18px 0 12px;border-bottom:2px solid var(--fill)}
+.lv{border-top:2px solid var(--fill)}.lv>summary,.lv.no{display:grid;grid-template-columns:minmax(90px,190px) 124px 150px minmax(0,1fr) 24px;gap:4px 24px;align-items:center;min-height:68px;padding:10px 0}
+.lv>summary::before,.lv[open]>summary::before{content:none}.lv>summary::after{content:"+";grid-column:-2;font-size:24px;text-align:center}.lv[open]>summary::after{content:"−"}
+.lv strong{font:400 38px/1 "Jua","Noto Sans KR",sans-serif;white-space:nowrap}.lv strong small{font-size:21px;margin-left:8px}.lv.no strong{font-size:21px;color:var(--soft)}.lv p{font-size:15px;line-height:1.5;font-weight:400}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.bar i{height:18px;background:var(--fill)}.bar i:first-child{border-radius:9px 0 0 9px}.bar i:last-child{border-radius:0 9px 9px 0}.bar i.on{background:var(--sky)}.bar i.top{background:var(--gold)}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px;padding:6px 0 24px}.more h3{font-size:19px;margin-bottom:8px}.more ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.45}
+.proof li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}.proof li::before{content:"–";width:24px;height:24px;border-radius:12px;background:var(--fill);text-align:center;font-weight:700;line-height:23px}.proof .yes::before{content:"✓";background:var(--sky);color:var(--onsky)}
+.more .todo li{background:var(--fill);border-radius:12px;padding:8px 12px;font-weight:500}
 #answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px 32px;margin-top:8px;font-size:15px}
 #check{margin-top:14px}
 #campuslist{list-style:none;padding:0;margin:14px 0}
@@ -106,7 +114,7 @@ summary::before{content:"+";width:1.2em;font-size:20px}details[open] summary::be
 /*대화로 돌아가기*/
 #back{background:var(--navy);color:#fff;border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;justify-items:start}#back button{background:var(--gold);border-color:var(--gold);color:#18213f}#back p{max-width:44em}
 textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.5;padding:12px;min-height:140px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
-@media(max-width:820px){#levels>div{grid-template-columns:minmax(0,1fr) auto;padding:10px 0}#levels .bar{grid-area:2/1/3/3}#levels p{grid-column:1/-1}#levels strong{font-size:32px}#levels small{font-size:19px}}
+@media(max-width:820px){.lv>summary,.lv.no{grid-template-columns:minmax(0,1fr) auto 24px;gap:6px 14px}.lv>summary::after{grid-area:1/3}.lv .bar{grid-area:2/1/3/4}.lv summary p,.lv.no p{grid-column:1/-1}.lv strong{font-size:30px}.lv strong small{font-size:19px}}
 @media(max-width:560px){.head>div{grid-template-columns:104px 1fr}.head section{padding:18px 0}.head h1{font-size:26px}.head p{font-size:14px;margin-top:6px}.head button{min-height:44px;padding:8px 14px;font-size:15px}.what{grid-template-columns:96px minmax(0,1fr)}#campuslist li{grid-template-columns:minmax(0,1fr)}}
 footer{background:#fff;color:#18213f;border-top:1px solid #cdd7e6;padding:18px 16px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:center;font-size:15px}
 footer img{height:34px;width:auto;display:block}footer a{color:#1c4fa0}footer span{font-weight:700}
@@ -122,9 +130,10 @@ footer img{height:34px;width:auto;display:block}footer a{color:#1c4fa0}footer sp
 <div id="result" hidden>
   <div class="head"><div><img src="gomduri.png" alt="" width="688" height="694"><section><h1 id="found" tabindex="-1"></h1><p id="how"></p><div class="links"><button type="button" id="edit">답 고치기</button><button type="button" id="reset">처음부터</button></div></section></div></div>
   <div id="rest">
-  <section id="mine"><h2 id="best"></h2><div id="levels"></div><p class="soft" id="scale">1 입문, 2 기초, 3 활용, 4 실전. 이 숫자를 공모전 난이도와 비교해 골랐어요.</p><details id="check"><summary>질문 정답 보기</summary><div id="answers"></div></details></section>
+  <section id="mine"><h2 id="best"></h2><div id="levels"></div><p class="soft" id="scale">분야마다 개념 문제 1점, 응용 문제 1점, 만들어 본 것 0~2점을 더해 1~4단계로 나눴어요. 분야를 누르면 근거와 다음 단계가 나와요.</p><details id="check"><summary>질문 정답 보기</summary><div id="answers"></div></details></section>
   <section id="back"><h2 id="backtitle"></h2><p id="backhow" role="status"></p><button type="button" class="main" id="copy">답 복사하고 대화로 돌아가기</button><button type="button" class="main" id="home2" hidden>대화로 돌아가기</button><textarea id="handoff" aria-label="대화에 붙여 넣을 글" readonly hidden></textarea></section>
-  <section><div id="cards" tabindex="0" aria-label="공모전 카드. 옆으로 넘겨 보세요."></div><div class="turn" id="turn"><button type="button" id="before" aria-label="이전 카드">‹</button><div class="dots" id="dots" aria-hidden="true"></div><button type="button" id="after" aria-label="다음 카드">›</button></div><p id="none" style="margin-top:14px"></p><p class="soft">지원하기 전에 공고 원문을 꼭 확인하세요.</p></section>
+  <section><div id="cards" tabindex="0" aria-label="공모전 카드. 옆으로 넘겨 보세요."></div><div class="turn" id="turn"><button type="button" id="before" aria-label="이전 카드">‹</button><div class="dots" id="dots" aria-hidden="true"></div><button type="button" id="after" aria-label="다음 카드">›</button></div><p id="none" style="margin-top:14px"></p><p class="soft">지원하기 전에 공고 원문을 꼭 확인하세요.</p>
+  <details id="rule"><summary>공모전 난이도는 어떻게 매기나요?</summary><p>공고에 적힌 네 가지를 1~3점으로 매겨 더해요. 5점까지 난이도 1, 7점까지 2, 9점까지 3, 그 위는 4예요. 우리 팀이 정한 기준이라 실제로 느끼는 어려움과 다를 수 있어요.</p><table><thead><tr><th></th><th scope="col">1점</th><th scope="col">2점</th><th scope="col">3점</th></tr></thead><tbody><tr><th scope="row">상금</th><td>100만 원 미만</td><td>500만 원 미만</td><td>500만 원부터</td></tr><tr><th scope="row">주최</th><td>학교, 지자체, 스타트업</td><td>공공기관, 중견기업</td><td>정부, 대기업</td></tr><tr><th scope="row">참가 대상</th><td>저학년, 처음 하는 사람</td><td>대학생</td><td>일반인까지</td></tr><tr><th scope="row">제출물</th><td>기획서, 영상</td><td>시제품</td><td>완성작</td></tr></tbody></table></details></section>
   <section id="campus" hidden><h2 id="campusname"></h2><p class="soft" id="campusnote" style="margin-top:8px"></p><ul id="campuslist"></ul><p class="soft" id="campuslinks"></p></section>
   </div>
 </div>
@@ -138,7 +147,6 @@ footer img{height:34px;width:auto;display:block}footer a{color:#1c4fa0}footer sp
 {
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
-const LEVEL = ["과목 없음", "입문", "기초", "활용", "실전"];
 const MADE = ["아직 없음", "수업 과제·실습으로 만들어 봄", "대회·프로젝트 결과물이 있음"];
 const SUB = { 상향: "내 수준보다 한 단계 위", 적정: "내 수준에 딱 맞음", 안정: "내 수준보다 한 단계 아래" };
 const TEAMS = [["1", "혼자"], ["2", "2~3명"], ["4", "4명 이상"], ["0", "상관없음"]], OFF = [["Y", "갈 수 있어요"], ["N", "못 가요"]], WEEK = [["Y", "받을게요"], ["N", "괜찮아요"]];
@@ -165,6 +173,11 @@ function answer(f) {
   return a;
 }
 const right = (f, k) => { const a = S.ans[f][k]; return a.pick === topics[a.topic][k].answer; };
+//수준의 근거: 들은 과목, 맞힌 문제, 만들어 본 것
+const basis = () => Object.fromEntries(asked().map((f) => { const q = quiz(f); return [f, { courses: q.courses, basic: right(f, "basic"), basicOf: q.basic.course, apply: right(f, "apply"), applyOf: q.apply.course, made: +S.ans[f].made }]; }));
+const codeOf = () => `${S.year}-${S.team}-${S.offline}-${FIELD_ORDER.map(level).join("")}`;
+//주소로 들어왔어도 이 브라우저에 있는 내 답과 같으면 근거까지 보여 줌
+const known = (code) => { try { return codeOf() === code; } catch { return false; } };
 const level = (f) => (quiz(f) ? levelOf(right(f, "basic"), right(f, "apply"), +S.ans[f].made) : 0);
 
 //단계 화면
@@ -255,14 +268,14 @@ $("form").addEventListener("click", (e) => {
 $("form").addEventListener("submit", (e) => {
   e.preventDefault(); if ($("go").disabled) return;
   if (S.step !== "how") return move(1);
-  const code = `${S.year}-${S.team}-${S.offline}-${FIELD_ORDER.map(level).join("")}`;
+  const code = codeOf();
   history.replaceState(null, "", "#" + code); show(code, true); save(code);
 });
 //내 PC에서 연 화면이면 저장만 하면 대화로 결과가 감. 아니면 복사해서 돌아감
 async function save(code) {
   if (!LOCAL) return;
   try {
-    const r = await fetch("profile", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, state: S }) });
+    const r = await fetch("profile", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, state: { ...S, basis: basis() } }) });
     if (!r.ok) throw Error(r.status);
     const { waiting } = await r.json(), week = S.weekly === "Y";
     $("backtitle").textContent = waiting ? "답이 대화에 도착했어요" : "답을 다시 저장했어요";
@@ -281,12 +294,16 @@ const safe = (u) => (/^https:/.test(u) ? esc(u) : "#");
 const nopost = (c) => `<div class="noposter"><b>${esc(c.field).replaceAll("·", "·<wbr>")}</b><a href="${safe(c.link)}" target="_blank" rel="noopener">${c.poster ? "포스터 보기" : "공고 보기"} ↗</a></div>`;
 
 function card(k) {
-  const c = k.contest, me = student.levels[c.field], win = money(c), fact = (t, d, cls = "wide") => d ? `<div class="${cls}"><dt>${t}</dt><dd>${esc(d)}</dd></div>` : "";
+  const c = k.contest, me = student.levels[c.field], b = student.basis?.[c.field], win = money(c), fact = (t, d, cls = "wide") => d ? `<div class="${cls}"><dt>${t}</dt><dd>${esc(d)}</dd></div>` : "";
   const stairs = [1, 2, 3, 4].map((n) => `<div class="${n === c.level ? "it" : n === me ? "me" : ""}">${[n === me && "나", n === c.level && "공모전"].filter(Boolean).join("<br>")}<i style="height:${n * 17}px"></i></div>`).join("");
   return `<article class="${esc(k.tier)}"><div class="top"><div><h2>${esc(k.tier)}</h2><p>${SUB[k.tier]}</p></div><div class="stairs">${stairs}</div></div><div class="body">
   <div class="what"><div class="poster">${c.poster ? `<button type="button" aria-label="포스터 크게 보기"><img src="${safe(c.poster)}" alt="${esc(c.title)} 포스터" referrerpolicy="no-referrer"></button>` : nopost(c)}</div><div><h3>${esc(c.title)}</h3><p class="soft">${esc(c.host)}</p>${k.relaxed.map((r) => `<span class="relax">${esc(r)}</span>`).join(" ")}</div></div>
-  <dl><div><dt>${c.start || !c.event ? "마감" : "대회"} ${day(c.deadline)}</dt><dd class="big">${dday(c.deadline)}</dd></div><div><dt>${win ? "상금" : "혜택"}</dt><dd class="${win ? "big" : ""}">${esc(win.replace(/^총 /, "") || c.benefits[0] || "공고에서 확인")}</dd></div>${fact("인원", team(c), "")}${fact("참여", c.offline_required ? "현장 참석 필요" : "온라인만", "")}${fact("주제", c.topic)}${fact("고른 이유", reason(k, student))}</dl>
-  <details><summary>경험과 공고 내용 더 보기</summary><dl>${fact("채워지는 경험", c.gain)}${fact("접수 시작", c.start && day(c.start))}${fact("대회 일정", c.event)}${fact("혜택", c.benefits.join(", "))}<div class="wide"><dt>공고에 적힌 말</dt><dd>${c.evidence.map((e) => `“${esc(e)}”`).join("<br>")}</dd></div>${fact("확인할 것", c.check)}</dl></details>
+  <dl><div><dt>${c.start || !c.event ? "마감" : "대회"} ${day(c.deadline)}</dt><dd class="big">${dday(c.deadline)}</dd></div><div><dt>${win ? "상금" : "혜택"}</dt><dd class="${win ? "big" : ""}">${esc(win.replace(/^총 /, "") || c.benefits[0] || "공고에서 확인")}</dd></div>${fact("인원", team(c), "")}${fact("참여", c.offline_required ? "현장 참석 필요" : "온라인만", "")}${fact("주제", c.topic)}</dl>
+  <div class="why"><h4>왜 이 공모전인가요?</h4><p><b>${GAP[k.tier]}</b> ${esc(ready(c, b))}</p>
+  <p><b>나는 ${me} ${LEVEL[me]}</b> ${esc(b ? basisText(b) : MEAN[me])}</p>
+  <p><b>공모전은 난이도 ${c.level}</b> ${esc((c.facts || []).map(([t, v]) => t + " " + v).join(", "))}</p>
+  <details><summary>근거 자세히 보기</summary><ul class="facts">${(c.facts || []).map(([t, v, n]) => `<li><span>${esc(t)}</span>${esc(v)}<div class="dots3" role="img" aria-label="3점 중 ${n}점">${[1, 2, 3].map((x) => `<i class="${x <= n ? "on" : ""}"></i>`).join("")}</div></li>`).join("")}</ul><p><b>하고 나면</b> ${esc(c.gain)}</p><p class="soft">${esc(chosen(k))}</p></details></div>
+  <details><summary>공고 내용 더 보기</summary><dl>${fact("접수 시작", c.start && day(c.start))}${fact("대회 일정", c.event)}${fact("혜택", c.benefits.join(", "))}<div class="wide"><dt>공고에 적힌 말</dt><dd>${c.evidence.map((e) => `“${esc(e)}”`).join("<br>")}</dd></div>${fact("확인할 것", c.check)}</dl></details>
   <a class="btn main" href="${safe(goLink(c))}" target="_blank" rel="noopener">${c.apply ? "지원하러 가기" : "공고 보러 가기"}</a></div></article>`;
 }
 //카드 넘기기, 포스터 크게 보기
@@ -303,14 +320,20 @@ $("big").onclick = () => $("big").close();
 
 //mine: 방금 답한 결과면 근거까지, 주소로 들어왔으면 숫자만
 function show(code, mine) {
-  student = parseCode(code);
+  student = parseCode(code); if (mine) student.basis = basis();
   const [, , o, lv] = code.split("-"), now = refresh(data.contests, today(), S.school);
   cards = pick(now, student, false);
   $("found").textContent = cards.length ? `공모전 ${cards.length}개를 골랐어요` : "이번 주는 맞는 공모전이 없어요";
   $("how").textContent = `${day(data.updated)} 목록에서 모집 중인 공모전 ${now.length}개를 확인했어요. ${student.grade}, ${student.team}, 현장 참석 ${o === "Y" ? "가능" : "불가"} 기준이에요.` + (lv === "00000" ? " 분야 과목이 아직 없어 모두 입문으로 보고 골랐어요." : "");
-  $("levels").innerHTML = FIELD_ORDER.map((f, i) => { const none = lv === "00000", n = none ? 1 : +lv[i];
-    const why = none ? "과목이 없어 입문으로 봤어요" : !n ? "추천에서 뺐어요" : mine ? `개념 ${right(f, "basic") ? "맞음" : "틀림"}, 응용 ${right(f, "apply") ? "맞음" : "틀림"}, ${["만든 것 없음", "과제로 만들어 봄", "결과물 있음"][S.ans[f].made]}` : "";
-    return `<div class="${n ? "" : "no"}"><b>${esc(f)}</b><strong>${n ? `${n}<small>${LEVEL[n]}</small>` : LEVEL[0]}</strong><div class="bar">${[1, 2, 3, 4].map((s) => `<i class="${s === n ? "top" : s < n ? "on" : ""}"></i>`).join("")}</div><p class="soft">${why}</p></div>`; }).join("");
+  const can = fits(now, student);
+  $("levels").innerHTML = FIELD_ORDER.map((f, i) => { const none = lv === "00000", n = none ? 1 : +lv[i], b = student.basis?.[f];
+    const top = `<b>${esc(f)}</b><strong>${n ? `${n}<small>${LEVEL[n]}</small>` : LEVEL[0]}</strong><div class="bar">${[1, 2, 3, 4].map((s) => `<i class="${s === n ? "top" : s < n ? "on" : ""}"></i>`).join("")}</div>`;
+    if (!n) return `<div class="lv no">${top}<p class="soft">들은 과목이 없어 추천에서 뺐어요</p></div>`;
+    const fit = ["상향", "적정", "안정"].map((t) => [t, can.filter((c) => c.field === f && c.tier_by_level[n] === t).length]), next = b && nextStep(b);
+    return `<details class="lv"><summary>${top}<p>${none ? "들은 과목이 없어 입문으로 봤어요" : MEAN[n]}${b ? `<br><span class="soft">${esc(basisText(b))}</span>` : ""}</p></summary><div class="more">
+    ${b ? `<div><h3>이렇게 봤어요</h3><ul class="proof">${proofs(b).map(([t, ok, v]) => `<li class="${ok ? "yes" : ""}"><span><b>${t}</b> ${esc(v)}</span></li>`).join("")}</ul><p class="soft" style="margin-top:8px">들은 과목: ${b.courses.map(esc).join(", ")}</p></div>
+    <div><h3>${esc(next.title)}</h3><ul class="todo">${next.todo.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+    <div><h3>이 분야에서 지금 맞는 공모전</h3><ul>${fit.map(([t, x]) => `<li><b>${t}</b> ${x ? x + "개" : "없음"}</li>`).join("")}</ul></div></div></details>`; }).join("");
   const top = Math.max(...lv), best = FIELD_ORDER.filter((_, i) => +lv[i] === top);
   $("best").textContent = !top ? "내 수준은 모두 1 입문이에요" : best.length > 2 ? `내 수준은 ${best.length}개 분야가 ${top} ${LEVEL[top]}${top === 2 ? "로" : "으로"} 가장 높아요` : `내 수준은 ${best.join(", ")} ${top} ${LEVEL[top]}${top === 2 ? "가" : "이"} 가장 높아요`;
   $("check").hidden = !mine || lv === "00000"; $("check").open = false;
@@ -339,10 +362,10 @@ async function campus(code) {
 //대화에 붙여 넣을 글: 결과 + 매주 예약할 일
 const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 function handoff(code, mine) {
-  const lv = code.split("-")[3], got = cards.map((k) => `- [${k.tier}] ${k.contest.title}: 마감 ${k.contest.deadline}, ${goLink(k.contest)}`).join("\n") || "- 맞는 공모전 없음";
+  const lv = code.split("-")[3], got = cards.map((k) => `- [${k.tier}] ${k.contest.title}: 마감 ${k.contest.deadline}, ${goLink(k.contest)}\n${why(k, student).map(([t, v]) => `  ${t}: ${v}`).join("\n")}`).join("\n") || "- 맞는 공모전 없음";
   const me = `공모비서 화면에서 답을 마쳤어.${mine ? ` 나는 ${S.school} ${S.dept} ${student.year === 5 ? "졸업생이" : student.grade + "이"}고, 들은 과목은 ${S.taken.join(", ") || "아직 없음"}이야.` : ""}\n내 수준(1~4): ${FIELD_ORDER.map((f, i) => `${f} ${+lv[i] || "과목 없음"}`).join(", ")}\n\n이번 주 공모전\n${got}\n\n`;
   $("handoff").value = me + (S.weekly === "N" ? "이 중에서 나에게 가장 잘 맞는 하나를 고르고, 마감까지 준비할 계획을 짜 줘. 여기 없는 내용은 지어내지 말고 공고에서 확인할 것으로 적어 줘."
-    : `위 공모전을 짧게 정리해 보여 준 다음, 지금 이 대화에서 ${whenText(S.day, S.hour)}(한국 시각) 예약을 만들어 줘. 이름은 "공모비서"이고, 같은 이름의 예약이 있으면 그것을 고쳐 줘. 끝나면 언제, 어디로 오는지와 끄는 방법을 알려 줘. 예약할 일은 아래 점선 밑 글 그대로야.\n\n----------\n` + weeklyTask(student, S.school, boards, refresh(data.contests, today(), S.school)));
+    : `위 공모전을 고른 이유까지 정리해 보여 준 다음, 지금 이 대화에서 ${whenText(S.day, S.hour)}(한국 시각) 예약을 만들어 줘. 이름은 "공모비서"이고, 같은 이름의 예약이 있으면 그것을 고쳐 줘. 끝나면 언제, 어디로 오는지와 끄는 방법을 알려 줘. 예약할 일은 아래 점선 밑 글 그대로야.\n\n----------\n` + weeklyTask(student, S.school, boards, refresh(data.contests, today(), S.school)));
 }
 //링크로 새로 열린 창은 닫으면 원래 대화가 다시 보임. 안 닫히면 말로 안내
 const leave = (say) => { close(); setTimeout(() => ($("backhow").textContent = say), 700); };
@@ -357,7 +380,7 @@ const clear = () => history.replaceState(null, "", location.pathname + location.
 $("edit").onclick = () => { clear(); S.step = course ? "courses" : "who"; draw(true); };
 $("reset").onclick = () => { clear(); S = EMPTY(); course = null; draw(true); };
 $("home").onclick = (e) => { e.preventDefault(); clear(); S.step = "who"; draw(true); };
-const route = () => { const c = decodeURIComponent(location.hash.slice(1)); if (!parseCode(c)) return false; show(c, false); return true; };
+const route = () => { const c = decodeURIComponent(location.hash.slice(1)); if (!parseCode(c)) return false; show(c, known(c)); return true; };
 const fail = () => { $("ask").hidden = $("result").hidden = true; $("fail").hidden = false; };
 
 const start = async (saved) => {

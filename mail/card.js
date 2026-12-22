@@ -1,7 +1,7 @@
 // 메일 안에 넣는 카드뉴스 (화면 카드와 같은 모양). Gmail 도구가 배경색과 바깥 그림을 지워서 색은 테두리로만 칠한다
 const fs = require("node:fs");
 const path = require("node:path");
-const { money, goLink, SITE } = require("./pick.js");
+const { money, goLink, GAP: SAY, ready, facts, SITE } = require("./pick.js");
 const TOP = { 상향: "#ffc83a", 적정: "#1c2648", 안정: "#86cbf3" };
 const COLOR = { 상향: "#8a5a00", 적정: "#1c2648", 안정: "#1f6a9c" }, GAP = { 상향: "한 단계 위", 적정: "내 수준", 안정: "한 단계 아래" };
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -19,7 +19,7 @@ function oneCard({ tier, contest: c, relaxed }, student, today, no, all) {
   return `<div style="margin-top:16px;border:1px solid #cdd7e6;border-top:14px solid ${TOP[tier]};border-radius:18px;padding:16px">
 <table width="100%" cellspacing="0" cellpadding="0"><tr valign="top"><td width="40%"><div style="border:2px solid ${tone};border-top:86px solid ${tone};border-radius:8px;padding:12px 10px"><div style="font-size:16px;font-weight:bold;line-height:1.3;color:${tone}">${esc(c.field)}</div><a href="${esc(c.link)}" style="display:block;margin-top:8px;font-size:13px;font-weight:bold;color:${tone}">${c.poster ? "포스터 보기" : "공고 보기"} ↗</a></div></td>
 <td style="padding-left:14px"><span style="font-size:24px;font-weight:bold;color:${COLOR[tier]}">${tier}</span><span style="font-size:13px;color:#4d5a73">&nbsp; ${no}/${all}</span><div style="margin-top:8px;font-size:18px;font-weight:bold;line-height:1.3">${esc(c.title)}</div><div style="margin-top:4px;font-size:13px;color:#4d5a73">${esc(c.host)}</div><div style="margin-top:8px;font-size:13px;font-weight:bold;color:#4d5a73">${[...relaxed, team(c), c.offline_required ? "현장 참석" : "온라인"].join(" · ")}</div></td></tr></table>
-<table width="100%" cellspacing="0" cellpadding="0" style="margin-top:14px;border-top:1px solid #dfe6f0">${row("주제", esc(c.topic))}${row("난이도", `${bars(student.levels[c.field], c.level)}${c.level}단계, ${GAP[tier]}`, esc(c.gain))}${row(c.start || !c.event ? "접수" : "대회", `<span style="color:#c23532">${left ? "D-" + left : "D-day"}</span> ${esc(when)}`, c.start && c.event ? esc(c.event) : "")}${row("혜택", esc([money(c), ...c.benefits].filter(Boolean).join(" · ") || "공고에서 확인"))}</table>
+<table width="100%" cellspacing="0" cellpadding="0" style="margin-top:14px;border-top:1px solid #dfe6f0">${row("주제", esc(c.topic))}${row("난이도", `${bars(student.levels[c.field], c.level)}${c.level}단계, ${GAP[tier]}`, esc(facts(c)))}${row("이유", esc(`${SAY[tier]} ${ready(c, student.basis?.[c.field])}`), esc("하고 나면: " + c.gain))}${row(c.start || !c.event ? "접수" : "대회", `<span style="color:#c23532">${left ? "D-" + left : "D-day"}</span> ${esc(when)}`, c.start && c.event ? esc(c.event) : "")}${row("혜택", esc([money(c), ...c.benefits].filter(Boolean).join(" · ") || "공고에서 확인"))}</table>
 <a href="${esc(goLink(c))}" style="display:block;margin-top:14px;padding:11px;border:2px solid #1c2648;border-radius:12px;text-align:center;font-size:16px;font-weight:bold;color:#1c2648;text-decoration:none">${c.apply ? "지원하러 가기" : "공고 보러 가기"} →</a></div>`;
 }
 

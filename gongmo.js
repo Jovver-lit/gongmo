@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 const { spawn, spawnSync } = require("node:child_process");
-const { parseCode, refresh, pick, reason, rated, weeklyTask, cloudTask, money, goLink, whenText, SITE, FIELD_ORDER } = require("./mail/pick.js");
+const { parseCode, refresh, pick, why, basisText, LEVEL, rated, weeklyTask, cloudTask, money, goLink, whenText, SITE, FIELD_ORDER } = require("./mail/pick.js");
 const { mailShape } = require("./mail/card.js");
 
 const PORT = 8791, HOME = `http://localhost:${PORT}/`;
@@ -50,7 +50,7 @@ const same = (b, p) => b?.code === p.code && (b.cron || "0 9 * * 1") === timeOf(
 //매주 예약할 글. chat: 채팅 앱에 붙여 넣을 때, cloud: Claude 클라우드 예약 (카드 그림을 붙임)
 function weekly(p, chat, cloud) {
   if (cloud) return cloudTask(p.code, p.school);
-  const s = fs.existsSync(CAMPUS) && read(CAMPUS).schools[p.school], me = parseCode(p.code), now = refresh(read(LIST).contests, today(), p.school);
+  const s = fs.existsSync(CAMPUS) && read(CAMPUS).schools[p.school], me = Object.assign(parseCode(p.code), { basis: p.state?.basis }), now = refresh(read(LIST).contests, today(), p.school);
   return weeklyTask(me, p.school, s ? s.boards : [], now, chat ? "" : mailShape(pick(now, me, false).slice(0, 1), me, today()));
 }
 
@@ -151,15 +151,15 @@ function status() {
 function show() {
   const p = profileOf();
   if (!p) { console.log("저장된 수준이 없어요. 먼저 run 으로 화면을 여세요."); process.exit(1); }
-  const c = read(LIST), student = parseCode(p.code), now = refresh(c.contests, today(), p.school);
+  const c = read(LIST), student = Object.assign(parseCode(p.code), { basis: p.state?.basis }), now = refresh(c.contests, today(), p.school);
   //처음 답한 날은 화면과 같게, 그 뒤로는 새 공고 먼저
   const cards = pick(now, student, p.saved !== today());
   console.log(`${p.school} ${p.dept} ${student.grade}, ${student.team}, 현장 참석 ${p.offline ? "가능" : "불가"} (${p.saved} 저장)`);
-  console.log("분야별 수준: " + FIELD_ORDER.map((f, i) => `${f} ${["과목 없음", "1 입문", "2 기초", "3 활용", "4 실전"][p.code.slice(-5)[i]]}`).join(", "));
+  console.log("분야별 수준" + FIELD_ORDER.map((f, i) => { const n = +p.code.slice(-5)[i], b = student.basis?.[f]; return `\n- ${f}: ${n ? n + " " : ""}${LEVEL[n]}${b ? ` (${basisText(b)})` : ""}`; }).join(""));
   console.log(`공고 목록 ${c.updated} 기준, 모집 중 ${now.length}개에서 고름`);
   for (const k of cards) {
     const x = k.contest, left = Math.round((Date.parse(x.deadline) - Date.parse(today())) / 86400000);
-    console.log(`\n[${k.tier}] ${x.title} (${x.host})${k.relaxed.length ? " / " + k.relaxed.join(", ") : ""}\n- 주제: ${x.topic}\n- 난이도: ${reason(k, student)}\n- 마감: ${x.deadline} (${left}일 남음)${x.event ? ", " + x.event : ""}\n- 혜택: ${[money(x), ...x.benefits].filter(Boolean).join(", ") || "공고에서 확인"}\n- 인원: ${x.team_max >= 99 ? "혼자 또는 팀" : x.team_min === x.team_max ? x.team_max + "명" : `${x.team_min}~${x.team_max}명`}, ${x.offline_required ? "현장 참석 필요" : "온라인만"}\n- 얻는 것: ${x.gain}${x.check ? "\n- 확인할 것: " + x.check : ""}\n- 주소: ${goLink(x)}`);
+    console.log(`\n[${k.tier}] ${x.title} (${x.host})${k.relaxed.length ? " / " + k.relaxed.join(", ") : ""}\n- 주제: ${x.topic}\n${why(k, student).map(([t, v]) => `- ${t}: ${v}`).join("\n")}\n- 마감: ${x.deadline} (${left}일 남음)${x.event ? ", " + x.event : ""}\n- 혜택: ${[money(x), ...x.benefits].filter(Boolean).join(", ") || "공고에서 확인"}\n- 인원: ${x.team_max >= 99 ? "혼자 또는 팀" : x.team_min === x.team_max ? x.team_max + "명" : `${x.team_min}~${x.team_max}명`}, ${x.offline_required ? "현장 참석 필요" : "온라인만"}${x.check ? "\n- 확인할 것: " + x.check : ""}\n- 주소: ${goLink(x)}`);
   }
   const none = ["상향", "적정", "안정"].filter((t) => !cards.some((k) => k.tier === t));
   if (none.length) console.log(`\n맞는 공모전이 없는 칸: ${none.join(", ")}`);

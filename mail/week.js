@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
 const { spawnSync } = require("node:child_process");
-const { parseCode, refresh, pick, reason, rated, money, goLink, SITE, RAW } = require("./pick.js");
+const { parseCode, refresh, pick, why, rated, money, goLink, SITE, RAW } = require("./pick.js");
 const { oneCard } = require("./card.js");
 const PACK = ["docs", "pack"].map((d) => path.join(__dirname, "..", d)).find((d) => fs.existsSync(d)), FILE = { 상향: "up", 적정: "same", 안정: "down" };
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -36,7 +36,7 @@ ${cards.length && cards.length < 3 ? `<div style="margin-top:18px;padding:0 4px;
 <!--새로 찾은 공모전-->
 ${posts.length ? `<div style="margin-top:24px;border:1px solid #cfdaea;border-radius:18px;padding:16px 18px"><div style="font-size:17px;font-weight:bold">${esc(school)} 게시판</div>${posts.map((p) => `<div style="margin-top:10px;font-size:15px"><a href="${esc(p.link)}" style="color:#1c2648;font-weight:bold">${esc(p.title)}</a><div style="font-size:13px;color:#4d5a73">마감 ${p.deadline}, ${esc(rated(p, student))}</div></div>`).join("")}</div>` : ""}
 <div style="margin-top:22px;padding:16px 4px;border-top:1px solid #cfdaea;font-size:13px;line-height:1.6;color:#46536b"><img src="${attach(logo)}" alt="강원대학교" width="200" height="40"><br><a href="https://www.kangwon.ac.kr" style="color:#46536b">https://www.kangwon.ac.kr</a><br>AI Agent Career Lab 팀 프로젝트<br>지원하기 전에 공고 원문을 꼭 확인하세요.</div></div>`;
-  const text = [...cards.map((k) => `[${k.tier}] ${k.contest.title}\n- 주제: ${k.contest.topic}\n- ${reason(k, student)}\n- 마감 ${k.contest.deadline} (${left(k.contest.deadline)}일 남음), ${money(k.contest) || k.contest.benefits[0] || "혜택은 공고에서 확인"}\n- ${goLink(k.contest)}`), ...posts.map((p) => `[교내] ${p.title}: 마감 ${p.deadline}, ${p.link}`)].join("\n");
+  const text = [...cards.map((k) => `[${k.tier}] ${k.contest.title}\n- 주제: ${k.contest.topic}\n${why(k, student).map(([t, v]) => `- ${t}: ${v}`).join("\n")}\n- 마감 ${k.contest.deadline} (${left(k.contest.deadline)}일 남음), ${money(k.contest) || k.contest.benefits[0] || "혜택은 공고에서 확인"}\n- ${goLink(k.contest)}`), ...posts.map((p) => `[교내] ${p.title}: 마감 ${p.deadline}, ${p.link}`)].join("\n");
   return { subject: cards.length ? `이번 주 공모전 ${cards.length}개: ${cards.map((k) => k.tier).join("·")}` : "이번 주는 맞는 공모전이 없어요", html, text, files };
 }
 
