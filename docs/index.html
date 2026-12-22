@@ -294,15 +294,14 @@ const safe = (u) => (/^https:/.test(u) ? esc(u) : "#");
 const nopost = (c) => `<div class="noposter"><b>${esc(c.field).replaceAll("·", "·<wbr>")}</b><a href="${safe(c.link)}" target="_blank" rel="noopener">${c.poster ? "포스터 보기" : "공고 보기"} ↗</a></div>`;
 
 function card(k) {
-  const c = k.contest, me = student.levels[c.field], b = student.basis?.[c.field], win = money(c), fact = (t, d, cls = "wide") => d ? `<div class="${cls}"><dt>${t}</dt><dd>${esc(d)}</dd></div>` : "";
+  const c = k.contest, me = student.levels[c.field], b = student.basis?.[c.field], win = money(c), r = reason(c, k.tier, b), fact = (t, d, cls = "wide") => d ? `<div class="${cls}"><dt>${t}</dt><dd>${esc(d)}</dd></div>` : "";
   const stairs = [1, 2, 3, 4].map((n) => `<div class="${n === c.level ? "it" : n === me ? "me" : ""}">${[n === me && "나", n === c.level && "공모전"].filter(Boolean).join("<br>")}<i style="height:${n * 17}px"></i></div>`).join("");
   return `<article class="${esc(k.tier)}"><div class="top"><div><h2>${esc(k.tier)}</h2><p>${SUB[k.tier]}</p></div><div class="stairs">${stairs}</div></div><div class="body">
   <div class="what"><div class="poster">${c.poster ? `<button type="button" aria-label="포스터 크게 보기"><img src="${safe(c.poster)}" alt="${esc(c.title)} 포스터" referrerpolicy="no-referrer"></button>` : nopost(c)}</div><div><h3>${esc(c.title)}</h3><p class="soft">${esc(c.host)}</p>${k.relaxed.map((r) => `<span class="relax">${esc(r)}</span>`).join(" ")}</div></div>
   <dl><div><dt>${c.start || !c.event ? "마감" : "대회"} ${day(c.deadline)}</dt><dd class="big">${dday(c.deadline)}</dd></div><div><dt>${win ? "상금" : "혜택"}</dt><dd class="${win ? "big" : ""}">${esc(win.replace(/^총 /, "") || c.benefits[0] || "공고에서 확인")}</dd></div>${fact("인원", team(c), "")}${fact("참여", c.offline_required ? "현장 참석 필요" : "온라인만", "")}${fact("주제", c.topic)}</dl>
-  <div class="why"><h4>왜 이 공모전인가요?</h4><p><b>${GAP[k.tier]}</b> ${esc(ready(c, b))}</p>
-  <p><b>내 수준은 ${stage(me)}예요.</b> ${esc(b ? basisText(b) : MEAN[me])}</p>
-  <p><b>공모전 난이도는 ${c.level}단계예요.</b> ${esc((c.facts || []).map(([t, v]) => t + " " + v).join(", "))}</p>
-  <details><summary>근거 자세히 보기</summary><ul class="facts">${(c.facts || []).map(([t, v, n]) => `<li><span>${esc(t)}</span>${esc(v)}<div class="dots3" role="img" aria-label="3점 중 ${n}점">${[1, 2, 3].map((x) => `<i class="${x <= n ? "on" : ""}"></i>`).join("")}</div></li>`).join("")}</ul><p><b>얻게 될 것</b> ${esc(c.gain)}</p><p class="soft">${esc(chosen(k))}</p></details></div>
+  <div class="why"><h4>왜 이 공모전인가요?</h4><p><b>${esc(r.first)}</b> ${esc(r.second)}</p>
+  ${r.hard ? `<p><b>이 공모전은</b> ${esc(r.hard)}</p>` : ""}
+  <details><summary>근거 자세히 보기</summary><p><b>내 수준은 ${stage(me)}예요.</b> ${esc(b ? basisText(b) : MEAN[me])}</p><p><b>공모전 난이도는 ${c.level}단계예요.</b></p><ul class="facts">${(c.facts || []).map(([t, v, n]) => `<li><span>${esc(t)}</span>${esc(v)}<div class="dots3" role="img" aria-label="3점 중 ${n}점">${[1, 2, 3].map((x) => `<i class="${x <= n ? "on" : ""}"></i>`).join("")}</div></li>`).join("")}</ul><p><b>얻게 될 것</b> ${esc(c.gain)}</p><p class="soft">${esc(chosen(k))}</p></details></div>
   <details><summary>공고 내용 더 보기</summary><dl>${fact("접수 시작", c.start && day(c.start))}${fact("대회 일정", c.event)}${fact("혜택", c.benefits.join(", "))}<div class="wide"><dt>공고에 적힌 말</dt><dd>${c.evidence.map((e) => `“${esc(e)}”`).join("<br>")}</dd></div>${fact("확인할 것", c.check)}</dl></details>
   <a class="btn main" href="${safe(goLink(c))}" target="_blank" rel="noopener">${c.apply ? "지원하러 가기" : "공고 보러 가기"}</a></div></article>`;
 }
