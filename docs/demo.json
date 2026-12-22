@@ -1,0 +1,76 @@
+{
+ "step": "who",
+ "school": "강원대학교",
+ "dept": "컴퓨터공학과 (춘천)",
+ "year": "2",
+ "entry": "2025",
+ "taken": [
+  "논리회로",
+  "이산수학",
+  "자료구조",
+  "선형대수학",
+  "리눅스프로그래밍",
+  "웹프로그래밍",
+  "모바일프로그래밍",
+  "알고리즘",
+  "데이터분석프로그래밍",
+  "인공지능수학",
+  "시스템프로그래밍",
+  "컴퓨터개론",
+  "자바프로그래밍1",
+  "진로탐색과꿈-설계",
+  "C프로그래밍",
+  "자바프로그래밍2"
+ ],
+ "ans": {
+  "알고리즘·문제해결": {
+   "basic": {
+    "topic": "discrete",
+    "pick": 3
+   },
+   "apply": {
+    "topic": "algo",
+    "pick": 4
+   },
+   "made": 0
+  },
+  "시스템·임베디드": {
+   "basic": {
+    "topic": "logic",
+    "pick": 4
+   },
+   "apply": {
+    "topic": "sysprog",
+    "pick": 4
+   },
+   "made": 0
+  },
+  "데이터·AI·영상": {
+   "basic": {
+    "topic": "linalg",
+    "pick": 1
+   },
+   "apply": {
+    "topic": "aimath",
+    "pick": 3
+   },
+   "made": 1
+  },
+  "웹·앱·SW 개발": {
+   "basic": {
+    "topic": "web",
+    "pick": 2
+   },
+   "apply": {
+    "topic": "mobile",
+    "pick": 3
+   },
+   "made": 2
+  }
+ },
+ "team": "1",
+ "offline": "Y",
+ "weekly": "Y",
+ "day": "1",
+ "hour": "9"
+}

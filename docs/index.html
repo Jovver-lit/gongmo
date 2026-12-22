@@ -387,6 +387,8 @@ const start = async (saved) => {
     [data, info, schools, topics] = await Promise.all(["contests.json", "fields.json", "curriculum/index.json", "questions.json"].map(load));
     let old = saved?.S; if (!old) try { old = JSON.parse(localStorage.getItem("gongmo2")); } catch {}
     if (!old && LOCAL) old = (await load("profile").catch(() => null))?.state;
+    //?demo 로 열면 발표용 답을 미리 채움
+    if (new URLSearchParams(location.search).has("demo")) old = await load("demo.json").catch(() => old);
     if (old?.step) S = { ...EMPTY(), ...old };
     //?dept=학과파일 로 열면 학교·학과를 미리 고름
     const want = new URLSearchParams(location.search).get("dept") + ".json";
