@@ -109,7 +109,7 @@ function cloudTask(code, school) {
 1. Bash 로 이 한 줄을 실행해. 우리 팀 공개 저장소를 받아, 내 수준에 맞는 공모전을 고르고 메일에 넣을 값을 출력해.
    mkdir -p gongmo && curl -fsSL https://github.com/Jovver-lit/gongmo/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C gongmo && node gongmo/mail/week.js ${code} "${school || ""}"
 2. WebSearch 로 linkareer.com, wevity.com, dacon.io 에서 지금 모집 중인 국내 SW 공모전 가운데 출력에 없는 것을 2개까지 찾아. 찾았으면 본문의 <!--새로 찾은 공모전--> 자리에 <div style="margin-top:14px;font-size:15px">새로 찾음: <a href="주소">이름</a> (원문 확인 필요)</div> 로 넣고, 없으면 그대로 둬.
-3. Gmail 의 send_message 로 연결된 Gmail 주인인 나에게만 한 통 보내. 제목, htmlBody, attachments 는 출력에 나온 값을 그대로 써. attachments 의 content 는 "sha256:"으로 시작하는 글자 그대로 넣으면 그림 파일로 바뀌어 붙어. 메일함은 읽지 마.
+3. Gmail 의 send_message 로 연결된 Gmail 주인인 나에게만 한 통 보내. to 에는 내 메일 주소 하나만 이름이나 괄호 없이 적어(그래야 그림이 붙어). 제목, htmlBody, attachments 는 출력에 나온 값을 그대로 써. attachments 의 content 는 "sha256:"으로 시작하는 글자 그대로 넣으면 그림 파일로 바뀌어 붙어. 메일함은 읽지 마.
 4. 보냈으면 "메일을 보냈어요." 한 줄만 남겨.
 
 안 될 때
