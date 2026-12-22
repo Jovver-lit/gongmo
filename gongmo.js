@@ -124,7 +124,7 @@ async function run(dept) {
 
 function status() {
   const p = profileOf(), c = read(LIST), b = profileOf(BOOKED);
-  console.log(p ? `저장된 수준: 있음 (${p.saved}, ${p.school} ${p.dept}, ${p.year}학년, ${p.code})` : "저장된 수준: 없음");
+  console.log(p ? `저장된 수준: 있음 (${p.saved}, ${p.school} ${p.dept}, ${parseCode(p.code).grade}, ${p.code})` : "저장된 수준: 없음");
   console.log(b ? `매주 예약: 있음 (${b.at}, ${b.where || b.url})${p && b.code !== p.code ? " / 그 뒤로 수준이 바뀜, 예약을 고쳐야 함" : ""}` : "매주 예약: 없음");
   console.log(`공고 목록: ${c.updated} 기준, 지금 모집 중 ${refresh(c.contests, today()).length}개`);
   console.log("학과 (파일 이름이 있는 곳만 지금 쓸 수 있음):");
@@ -137,8 +137,8 @@ function show() {
   const c = read(LIST), student = parseCode(p.code), now = refresh(c.contests, today(), p.school);
   //처음 답한 날은 화면과 같게, 그 뒤로는 새 공고 먼저
   const cards = pick(now, student, p.saved !== today());
-  console.log(`${p.school} ${p.dept} ${p.year}학년, ${p.team}, 현장 참석 ${p.offline ? "가능" : "불가"} (${p.saved} 저장)`);
-  console.log("분야별 수준: " + FIELD_ORDER.map((f, i) => `${f} ${+p.code.slice(-5)[i] || "과목 없음"}`).join(", "));
+  console.log(`${p.school} ${p.dept} ${student.grade}, ${student.team}, 현장 참석 ${p.offline ? "가능" : "불가"} (${p.saved} 저장)`);
+  console.log("분야별 수준: " + FIELD_ORDER.map((f, i) => `${f} ${["과목 없음", "1 입문", "2 기초", "3 활용", "4 실전"][p.code.slice(-5)[i]]}`).join(", "));
   console.log(`공고 목록 ${c.updated} 기준, 모집 중 ${now.length}개에서 고름`);
   for (const k of cards) {
     const x = k.contest, left = Math.round((Date.parse(x.deadline) - Date.parse(today())) / 86400000);
@@ -148,8 +148,9 @@ function show() {
   if (none.length) console.log(`\n맞는 공모전이 없는 칸: ${none.join(", ")}`);
   const s = fs.existsSync(CAMPUS) && read(CAMPUS).schools[p.school];
   if (s) {
-    console.log(`\n${p.school} 게시판에서 모집 중인 글 ${s.posts.length}개 (${s.checked} 확인)`);
-    for (const x of s.posts) console.log(`- ${x.title} / ${x.deadline ? "마감 " + x.deadline : "마감은 공고에서 확인"}${x.campus ? " / " + x.campus : ""} / ${rated(x, student)} / ${x.link}`);
+    s.posts = s.posts.filter((x) => x.deadline >= today());
+    console.log(`\n${p.school} 게시판에서 모집 중인 글 ${s.posts.length}개 (${s.checked} 확인)${student.year === 5 ? ". 졸업생도 되는지 공고에서 확인" : ""}`);
+    for (const x of s.posts) console.log(`- ${x.title} / 마감 ${x.deadline}${x.campus ? " / " + x.campus : ""} / ${rated(x, student)} / ${x.link}`);
     for (const x of s.failed) console.log(`- ${x.board} 게시판은 못 읽었어요. 직접 확인: ${x.link}`);
   }
   const b = profileOf(BOOKED);
