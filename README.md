@@ -4,12 +4,14 @@
 
 ## 쓰는 법
 
-평소 쓰는 AI 대화에 두 번만 보내면 됩니다.
+평소 쓰는 AI 대화에 아래 글을 그대로 붙여 넣어 보내세요.
 
-1. `https://github.com/Jovver-lit/gongmo 이 스킬 설치해줘`
-2. `공모비서 실행해줘`
+```
+https://github.com/Jovver-lit/gongmo 이 스킬 설치해줘. 여기서 설치할 수 없으면 https://jovver-lit.github.io/gongmo/ 주소만 알려줘
+```
 
-링크를 열 수 없다는 답이 오면(Gemini 앱 등) [공모비서 화면](https://jovver-lit.github.io/gongmo/)을 바로 열어 답하세요. 마지막에 복사된 글을 그 대화에 붙여 넣으면 똑같이 이어집니다.
+- **"준비가 끝났어요"라고 하면**(Claude Code, Codex 등): `공모비서 실행해줘` 라고 보내세요.
+- **주소만 나오면**(ChatGPT, Gemini, Claude 앱 등): 그 주소를 열어 버튼으로 답하고, 마지막에 복사된 글을 그 대화에 붙여 넣으세요.
 
 ## AI가 하는 일
 
