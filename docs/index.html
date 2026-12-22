@@ -321,7 +321,7 @@ function show(code, mine) {
   $("none").textContent = cards.length && empty.length ? `이번 주 ${empty.join("·")} 공모전은 없어요.` : "";
   const chat = S.weekly !== "N";
   $("backtitle").textContent = "마지막 한 걸음, 대화로 돌아가세요"; $("copy").hidden = false; $("home2").hidden = true; $("copy").textContent = "답 복사하고 대화로 돌아가기"; $("handoff").hidden = true;
-  $("backhow").textContent = "버튼을 누르고, “공모비서 실행해줘”라고 했던 AI 대화에 붙여 넣어 보내세요. " + (chat ? `그 대화에서 ${whenText(S.day, S.hour)} 알림까지 바로 예약해 줘요.` : "그 대화에서 준비를 이어서 도와줘요.");
+  $("backhow").textContent = "버튼을 누르고, “공모비서 실행해줘”라고 했던 AI 대화에 붙여 넣어 보내세요. " + (chat ? `그 대화에서 ${whenText(S.day, S.hour)} 알림까지 바로 예약해 줘요. Gemini는 입력창 아래 “태스크”를 고르고 보내세요.` : "그 대화에서 준비를 이어서 도와줘요.");
   $("ask").hidden = true; $("result").hidden = false; deck();
   scrollTo(0, 0); $("found").focus({ preventScroll: true }); boards = []; handoff(code, mine); campus(code).finally(() => handoff(code, mine));
 }
@@ -349,7 +349,7 @@ const leave = (say) => { close(); setTimeout(() => ($("backhow").textContent = s
 $("copy").onclick = async () => {
   const box = $("handoff");
   try { await navigator.clipboard.writeText(box.value); } catch { box.hidden = false; box.select(); $("copy").textContent = "아래 글을 직접 복사해 주세요"; return; }
-  $("copy").textContent = "복사했어요"; leave("복사했어요. 이 창을 닫고, “공모비서 실행해줘”라고 했던 대화에 붙여 넣어 보내세요.");
+  $("copy").textContent = "복사했어요"; leave("복사했어요. 이 창을 닫고, “공모비서 실행해줘”라고 했던 대화에 붙여 넣어 보내세요. Gemini는 입력창 아래 “태스크”를 고르고 보내세요.");
 };
 $("home2").onclick = async () => { await fetch("back", { method: "POST" }).catch(() => {}); leave("이 창을 닫고 공모비서를 실행한 대화로 돌아가세요."); };
 
