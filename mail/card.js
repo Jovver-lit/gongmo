@@ -47,4 +47,4 @@ ${cardMail(cards, student, today, [{ title: "교내 공모전 이름", link: "ht
 [로고]
 ${fs.readFileSync(path.join(__dirname, "logo.png"), "base64")}`;
 }
-module.exports = { cardMail, mailShape };
+module.exports = { cardMail, mailShape, oneCard };

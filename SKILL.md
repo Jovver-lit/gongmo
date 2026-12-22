@@ -30,11 +30,11 @@ description: 공모비서 실행. 버튼 화면을 열어 학교·학과·들은
 
 ## 매주 예약
 
-예약할 일은 `node gongmo.js weekly` 의 출력 전체다. 요약하거나 고치지 않는다. 이름은 `공모비서`, 때는 `pick` 출력 맨 끝 "매주 알림"에 적힌 요일과 시각(한국 시각)이다.
+예약할 일은 `node gongmo.js weekly` 의 출력 전체다(Claude Code는 `node gongmo.js weekly --cloud`). 요약하거나 고치지 않는다. 이름은 `공모비서`, 때는 `pick` 출력 맨 끝 "매주 알림"에 적힌 요일과 시각(한국 시각)이다.
 
 | 도구 | 하는 법 |
 |---|---|
-| Claude Code | 클라우드 예약(`/schedule`)을 쓴다. 때는 "매주 알림"에 적힌 cron 을 그대로 쓰고, 저장소는 붙이지 않는다. 도구는 WebSearch, WebFetch, PushNotification 만 허용한다. Gmail이 연결돼 있으면 Gmail 하나만 붙이고, 없으면 연결을 모두 뺀다. |
+| Claude Code | 클라우드 예약(`/schedule`)을 쓴다. 때는 "매주 알림"에 적힌 cron 을 그대로 쓰고, 저장소는 붙이지 않는다. 도구는 Bash, WebSearch, WebFetch, PushNotification 만 허용한다. Bash 는 매주 클라우드에서 공모전을 고르고 카드 그림을 메일에 붙이는 데 쓴다. Gmail이 연결돼 있으면 Gmail 하나만 붙이고, 없으면 연결을 모두 뺀다. |
 | Codex 앱 등 예약 기능이 있는 도구 | 그 도구의 예약 기능으로 만든다. |
 | 예약 기능이 없는 도구 | 여기서는 예약할 수 없다고 말한다. `node gongmo.js weekly --chat` 의 출력을 보여 주고, ChatGPT, Gemini, Claude 앱의 대화에 붙여 넣으면 거기서 예약된다고 알려 준다. |
 

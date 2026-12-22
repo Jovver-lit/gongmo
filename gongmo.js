@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 const { spawn, spawnSync } = require("node:child_process");
-const { parseCode, refresh, pick, reason, rated, weeklyTask, money, goLink, whenText, SITE, FIELD_ORDER } = require("./mail/pick.js");
+const { parseCode, refresh, pick, reason, rated, weeklyTask, cloudTask, money, goLink, whenText, SITE, FIELD_ORDER } = require("./mail/pick.js");
 const { mailShape } = require("./mail/card.js");
 
 const PORT = 8791, HOME = `http://localhost:${PORT}/`;
@@ -47,8 +47,9 @@ const pickNum = (v, max, none) => (/^\d{1,2}$/.test(v) && +v <= max ? +v : none)
 const timeOf = (p) => { const d = pickNum(p.state?.day, 6, 1), h = pickNum(p.state?.hour, 23, 9); return { text: whenText(d, h), cron: `0 ${h} * * ${d}` }; };
 const same = (b, p) => b?.code === p.code && (b.cron || "0 9 * * 1") === timeOf(p).cron;
 
-//매주 예약할 글. chat: 메일 모양을 주소로만 넣어 짧게
-function weekly(p, chat) {
+//매주 예약할 글. chat: 채팅 앱에 붙여 넣을 때, cloud: Claude 클라우드 예약 (카드 그림을 붙임)
+function weekly(p, chat, cloud) {
+  if (cloud) return cloudTask(p.code, p.school);
   const s = fs.existsSync(CAMPUS) && read(CAMPUS).schools[p.school], me = parseCode(p.code), now = refresh(read(LIST).contests, today(), p.school);
   return weeklyTask(me, p.school, s ? s.boards : [], now, chat ? "" : mailShape(pick(now, me, false).slice(0, 1), me, today()));
 }
@@ -178,7 +179,7 @@ if (require.main === module) {
   const [, , cmd = "run", arg] = process.argv;
   const go = {
     run: () => run(arg), serve: () => serve(arg), status: () => update().then(status), pick: () => update().then(show),
-    weekly: () => console.log(weekly(need(), arg === "--chat")),
+    weekly: () => console.log(weekly(need(), arg === "--chat", arg === "--cloud")),
     when: () => {
       const p = need(), day = pickNum(arg, 6), hour = pickNum(process.argv[4], 23);
       if (day === undefined || hour === undefined) return console.log("요일(0 일, 1 월, ... 6 토)과 시(0~23)를 적으세요. 예: when 3 18");
@@ -187,7 +188,7 @@ if (require.main === module) {
     },
     booked: () => { if (!arg) return console.log("예약 주소나 이름을 함께 적으세요."); fs.writeFileSync(BOOKED, JSON.stringify({ where: arg, code: need().code, cron: timeOf(need()).cron, at: today() }, null, 1)); console.log("적어 뒀어요."); },
   }[cmd];
-  if (!go) { console.log("node gongmo.js run [학과파일] | status | pick | weekly [--chat] | when <요일 0~6> <시> | booked <예약 주소>"); process.exit(1); }
+  if (!go) { console.log("node gongmo.js run [학과파일] | status | pick | weekly [--chat | --cloud] | when <요일 0~6> <시> | booked <예약 주소>"); process.exit(1); }
   go();
 }
 module.exports = { server, toProfile, weekly, timeOf };
