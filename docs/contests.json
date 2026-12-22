@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-22",
- "total": 11,
+ "total": 13,
  "contests": [
   {
    "id": "c029",
@@ -221,6 +221,63 @@
    "prize_text": "",
    "apply": "https://teaser.daker.ai/dacon-human-in-the-loop",
    "poster": "https://api.linkareer.com/attachments/1002609"
+  },
+  {
+   "id": "c035",
+   "title": "HACK:ON 겨울 AI 해커톤",
+   "host": "HACK:ON",
+   "link": "https://hackon.kr/e/629ff289",
+   "deadline": "2027-01-04",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "웹·앱·SW 개발",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": false,
+    "4명 이상": false
+   },
+   "offline_required": true,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 1,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 1,
+    "제출물": 2
+   },
+   "level": 1,
+   "tier_by_level": {
+    "1": "적정",
+    "2": "안정",
+    "3": null,
+    "4": null
+   },
+   "gain": "하루 만에 직접 배포해 본 첫 서비스",
+   "evidence": [
+    "실습 워크숍 60분",
+    "만들고 싶은 서비스 하나를 AI 도구로 하루 만에 만들어 배포",
+    "디캠프 마포"
+   ],
+   "check": "상금과 팀 참가 여부가 공고에 없음",
+   "topic": "AI 도구로 하루 만에 서비스 만들기",
+   "benefits": [
+    "60분 실습",
+    "1:1 중간 점검"
+   ],
+   "start": "",
+   "event": "2027-01-09",
+   "prize_text": "",
+   "apply": "https://hackon.kr/e/629ff289",
+   "poster": ""
   },
   {
    "id": "c010",
@@ -503,6 +560,62 @@
    "prize_text": "",
    "apply": "https://openapi.kiwoom.com/m/hackathon/hackathonIntro?dummyVal=0",
    "poster": "https://api.linkareer.com/attachments/1015752"
+  },
+  {
+   "id": "c036",
+   "title": "글로벌 게임잼 2027 온라인 (HACK:ON)",
+   "host": "HACK:ON",
+   "link": "https://hackon.kr/e/a197e855",
+   "deadline": "2027-01-29",
+   "collected": "2026-12-22",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "웹·앱·SW 개발",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": false,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 99,
+   "score": {
+    "상금": 1,
+    "주최": 1,
+    "모집 대상": 3,
+    "제출물": 3
+   },
+   "level": 3,
+   "tier_by_level": {
+    "1": null,
+    "2": "상향",
+    "3": "적정",
+    "4": "안정"
+   },
+   "gain": "주말 안에 게임을 완성해 공개한 경험",
+   "evidence": [
+    "혼자 신청해 팀을 찾아도 되고, 팀으로 와도 됩니다",
+    "바로 해 볼 수 있는 게임을 올립니다",
+    "한국 기준 성인이 참여할 수 있고"
+   ],
+   "check": "신청 마감이 따로 적혀 있지 않아 시작일로 둠. 미성년자는 신청 전에 문의",
+   "topic": "주말 동안 같은 주제로 게임 만들기",
+   "benefits": [
+    "참가비 없음"
+   ],
+   "start": "",
+   "event": "2027-01-29 ~ 01-31",
+   "prize_text": "",
+   "apply": "https://hackon.kr/e/a197e855",
+   "poster": ""
   },
   {
    "id": "c008",
