@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22",
- "total": 12,
+ "updated": "2026-12-23",
+ "total": 13,
  "contests": [
   {
    "id": "c001",
@@ -226,6 +226,83 @@
      ]
     }
    }
+  },
+  {
+   "id": "c037",
+   "title": "CAU AI 창업 해커톤",
+   "host": "(주)스타트런",
+   "link": "https://linkareer.com/activity/372944",
+   "deadline": "2027-01-03",
+   "collected": "2026-12-23",
+   "new_this_week": true,
+   "deadline_soon": false,
+   "field": "데이터·AI·영상",
+   "eligible_years": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "team_ok": {
+    "혼자": true,
+    "2~3명": true,
+    "4명 이상": true
+   },
+   "offline_required": true,
+   "prize": 0,
+   "team_min": 1,
+   "team_max": 99,
+   "facts": [
+    [
+     "상금",
+     "없음 또는 미정",
+     1
+    ],
+    [
+     "주최",
+     "학교",
+     1
+    ],
+    [
+     "참가 대상",
+     "일반인까지",
+     3
+    ],
+    [
+     "제출물",
+     "시제품",
+     2
+    ]
+   ],
+   "output": "프로토타입",
+   "level": 2,
+   "tier_by_level": {
+    "1": "상향",
+    "2": "적정",
+    "3": "안정",
+    "4": null
+   },
+   "gain": "AI 서비스 MVP 구현 경험과 수료증",
+   "evidence": [
+    "대상 (1팀) : 연구부총장상",
+    "AI 기반 창업 아이디어를 발굴하고 싶은 예비·초기 창업가",
+    "창업 아이디어 발굴부터 MVP 구현까지"
+   ],
+   "check": "상금은 공고의 상금 칸(0) 기준. 팀 인원·행사 일자·장소·온라인 여부는 본문에 없음. 학교 분류는 중앙대 캠퍼스타운 문의처와 시상 명의 기준",
+   "topic": "생활·산업 문제를 푸는 AI 창업 MVP 만들기",
+   "benefits": [
+    "AI 크레딧",
+    "교육·멘토링",
+    "식사",
+    "수료증",
+    "상장"
+   ],
+   "start": "2026-12-22",
+   "event": "",
+   "prize_text": "",
+   "apply": "http://www.startrun.co.kr/",
+   "poster": "https://api.linkareer.com/attachments/1020657"
   },
   {
    "id": "c003",
